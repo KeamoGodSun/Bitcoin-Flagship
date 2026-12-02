@@ -12,6 +12,7 @@ import { blogPosts } from '@/lib/data';
 import { DonateSection } from '@/components/donate-section';
 /* Event sections removed from home per request; keep full schedule on /events. */
 import { DoccieTeaser } from '@/components/doccie-teaser';
+import { MediaMarketing } from '@/components/media-marketing';
 import { CommunityFeed } from '@/components/community-feed';
 import { EditorialHero } from '@/components/editorial-hero';
 
@@ -47,6 +48,9 @@ export default function Home() {
 
       {/* Event archive */}
       <DoccieTeaser />
+
+      {/* Media + Marketing arm */}
+      <MediaMarketing />
 
       {/* Mission */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">

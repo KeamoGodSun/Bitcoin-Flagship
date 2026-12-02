@@ -46,6 +46,10 @@ function unauthorized(request: NextRequest): boolean {
 }
 
 export function middleware(request: NextRequest) {
+  if (request.nextUrl.pathname === '/.well-known/lnurlp/hello') {
+    return NextResponse.rewrite(new URL('/api/lnurlp/hello', request.url));
+  }
+
   const user = process.env.PREVIEW_BASIC_AUTH_USER ?? '';
   const pass = process.env.PREVIEW_BASIC_AUTH_PASSWORD ?? '';
 
@@ -57,5 +61,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/learn/preview', '/learn/preview/:path*'],
+  matcher: ['/learn/preview', '/learn/preview/:path*', '/.well-known/lnurlp/hello'],
 };

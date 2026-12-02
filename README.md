@@ -51,11 +51,11 @@ BTCPAY_API_KEY=<api key>
 BTCPAY_STORE_ID=<store id>
 
 # Public Lightning address shown in the footer and used by all funding buckets
-NEXT_PUBLIC_LIGHTNING_ADDRESS=thebtczone@blink.sv
+NEXT_PUBLIC_LIGHTNING_ADDRESS=hello@bitcoinflagship.com
 
 # Optional: give an individual bucket its own address
-# NEXT_PUBLIC_WALLET_ADDRESSES={"education":"wallet@blink.sv"}
-# NEXT_PUBLIC_DOCUMENTARY_LIGHTNING_ADDRESS=wallet@blink.sv
+# NEXT_PUBLIC_WALLET_ADDRESSES={"education":"hello@bitcoinflagship.com"}
+# NEXT_PUBLIC_DOCUMENTARY_LIGHTNING_ADDRESS=hello@bitcoinflagship.com
 
 # Embedded LNbits checkout used by the story action buttons
 NEXT_PUBLIC_LNBITS_PAYMENT_URL=https://pay.bitcoinflagship.com

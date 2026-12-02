@@ -8,14 +8,14 @@ export const siteConfig = {
   lnbitsPaymentUrl:
     process.env.NEXT_PUBLIC_LNBITS_PAYMENT_URL || 'https://pay.bitcoinflagship.com',
   lightningAddress:
-    process.env.NEXT_PUBLIC_LIGHTNING_ADDRESS || 'thebtczone@blink.sv',
+    process.env.NEXT_PUBLIC_LIGHTNING_ADDRESS || 'hello@bitcoinflagship.com',
   /**
-   * All funding buckets currently receive at the same published Blink address
-   * as the footer. The override exists so the documentary can be split into
-   * its own wallet later without changing the interface.
+   * All funding buckets currently receive at the same published Lightning
+   * address as the footer. The override exists so the documentary can be
+   * split into its own wallet later without changing the interface.
    */
   documentaryLightningAddress:
-    process.env.NEXT_PUBLIC_DOCUMENTARY_LIGHTNING_ADDRESS || 'thebtczone@blink.sv',
+    process.env.NEXT_PUBLIC_DOCUMENTARY_LIGHTNING_ADDRESS || 'hello@bitcoinflagship.com',
   lightningProvider: (process.env.LIGHTNING_PROVIDER ||
     'mock') as LightningProviderName,
   lnd: {
