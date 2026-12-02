@@ -126,7 +126,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold">Email</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">hello@bitcoinflagship.org</p>
+                  <p className="mt-1 text-sm text-muted-foreground">hello@bitcoinflagship.com</p>
                 </div>
               </div>
 

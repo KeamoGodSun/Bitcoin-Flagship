@@ -61,7 +61,7 @@ export function buildEventIcs(event: EventItem): string {
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    `UID:${eventSlug(event)}@bitcoinflagship.org`,
+    `UID:${eventSlug(event)}@bitcoinflagship.com`,
     `DTSTAMP:${stamp}`,
     `DTSTART;VALUE=DATE:${icsDate(start)}`,
     `DTEND;VALUE=DATE:${icsDate(endExclusive)}`,

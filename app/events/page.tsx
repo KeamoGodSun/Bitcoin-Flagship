@@ -5,6 +5,7 @@ import { Calendar, MapPin, ArrowRight, Zap, LayoutGrid, CalendarClock } from 'lu
 import { events, eventCategories, type EventCategory } from '@/lib/data';
 import { useWallet } from '@/components/wallet-provider';
 import { EventSchedule } from '@/components/event-schedule';
+import { RoadmapCalendar } from '@/components/roadmap-calendar';
 import { Button } from '@/components/ui/button';
 import { getWalletGroup } from '@/lib/wallets';
 import { getProgram } from '@/lib/programs';
@@ -161,6 +162,8 @@ export default function EventsPage() {
           </>
         )}
       </section>
+
+      <RoadmapCalendar />
     </div>
   );
 }
