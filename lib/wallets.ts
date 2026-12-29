@@ -1,5 +1,4 @@
 import { Wallet as WalletIcon, GraduationCap, Calendar, Megaphone, Film, type LucideIcon } from 'lucide-react';
-import { siteConfig } from '@/lib/config';
 import { programsForGroup, type WalletGroupId, type WalletProgram } from '@/lib/programs';
 
 export type { WalletGroupId, WalletProgram };
@@ -22,24 +21,22 @@ export interface WalletGroup {
 }
 
 /**
- * Resolves a wallet's published address, or '' when we do not have one.
+ * Resolves a wallet's explicitly published address, or '' when we do not have one.
  *
- * Every bucket currently receives at the published Blink address, with an
- * optional per-wallet override for splitting a bucket out later. We never
- * derive an address from the domain: an unknown wallet resolves to '' so the
- * interface can say it is not published yet instead of showing an address
- * nobody controls.
+ * No address is inferred from the domain or from site defaults. An address is
+ * only published when set through an explicit env variable or the per-wallet
+ * override, so every unverified funding bucket shows "Address not published yet"
+ * instead of an address nobody has confirmed we can receive on.
  */
 export function walletAddress(walletId: WalletGroupId): string {
-  if (walletId === 'flagship') return siteConfig.lightningAddress;
-
   const overrides = parseAddressOverrides();
   const override = overrides[walletId];
-  if (override) return override;
+  if (override) return String(override).trim();
 
-  if (walletId === 'documentary') return siteConfig.documentaryLightningAddress;
+  if (walletId === 'flagship') return (process.env.NEXT_PUBLIC_LIGHTNING_ADDRESS || '').trim();
+  if (walletId === 'documentary') return (process.env.NEXT_PUBLIC_DOCUMENTARY_LIGHTNING_ADDRESS || '').trim();
 
-  return siteConfig.lightningAddress;
+  return '';
 }
 
 export function isWalletConfigured(walletId: WalletGroupId): boolean {
@@ -62,7 +59,7 @@ const walletGroupBase: Omit<WalletGroup, 'programs' | 'configured'>[] = [
     id: 'flagship',
     name: '₿itcoin Flagship',
     shortName: 'Flagship',
-    description: 'Support the overall movement — meetups, education, public art, and campaigns.',
+    description: 'Support the sound-money-aligned circular economy across Randfontein, Mohlakeng, and the wider West Rand.',
     memo: 'Bitcoin Flagship tip',
     defaultAmount: 2100,
     icon: WalletIcon,
@@ -71,7 +68,7 @@ const walletGroupBase: Omit<WalletGroup, 'programs' | 'configured'>[] = [
     id: 'education',
     name: 'Education Wallet',
     shortName: 'Education',
-    description: 'Fund Au∞₿ La₿s curriculum development, wallet workshops, and Lightning bootcamps.',
+    description: 'Fund AuB Labs Centre training in coding, robotics, drones, electricity, solar mining, game theory, and financial literacy.',
     memo: 'Bitcoin Flagship — Education',
     defaultAmount: 5000,
     icon: GraduationCap,
@@ -80,7 +77,7 @@ const walletGroupBase: Omit<WalletGroup, 'programs' | 'configured'>[] = [
     id: 'events',
     name: 'Events & Conferences Wallet',
     shortName: 'Events',
-    description: 'Fund in-person moments: The Blooming Women Empowerment Conference, meetups, movie nights, and game days.',
+    description: 'Fund West Rand Market Day, workshops, and community gatherings once dates are locked.',
     memo: 'Bitcoin Flagship — Events',
     defaultAmount: 5000,
     icon: Calendar,
@@ -89,7 +86,7 @@ const walletGroupBase: Omit<WalletGroup, 'programs' | 'configured'>[] = [
     id: 'activation',
     name: 'Activation & Awareness Wallet',
     shortName: 'Awareness',
-    description: 'Fund Bitcoin Sisonke merchant onboarding, community murals, and digital billboards.',
+    description: 'Fund B.A.S.E. System 100 merchant onboarding and West Rand digital billboards and public screens.',
     memo: 'Bitcoin Flagship — Activation & Awareness',
     defaultAmount: 5000,
     icon: Megaphone,

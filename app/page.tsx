@@ -1,43 +1,12 @@
 import Link from 'next/link';
-import {
-  Users,
-  GraduationCap,
-  Palette,
-  Megaphone,
-  ArrowRight,
-  TrendingUp,
-  Shield,
-} from 'lucide-react';
-import { blogPosts } from '@/lib/data';
+import { ArrowRight, Shield } from 'lucide-react';
+import { blogPosts, programmePillars, EVENTS_EMPTY_STATE } from '@/lib/data';
 import { DonateSection } from '@/components/donate-section';
 /* Event sections removed from home per request; keep full schedule on /events. */
 import { DoccieTeaser } from '@/components/doccie-teaser';
 import { MediaMarketing } from '@/components/media-marketing';
 import { CommunityFeed } from '@/components/community-feed';
 import { EditorialHero } from '@/components/editorial-hero';
-
-const pillars = [
-  {
-    icon: Users,
-    title: 'Community',
-    description: 'Local meetups that bring Bitcoiners together and welcome newcomers into the fold.',
-  },
-  {
-    icon: GraduationCap,
-    title: 'Education',
-    description: 'Workshops and resources that make Bitcoin accessible to everyone, regardless of background.',
-  },
-  {
-    icon: Palette,
-    title: 'Public Art',
-    description: 'Murals and billboards that put Bitcoin in the public eye and spark conversations.',
-  },
-  {
-    icon: Megaphone,
-    title: 'Campaigns',
-    description: 'Coordinated social media efforts that amplify the Bitcoin message far and wide.',
-  },
-];
 
 export default function Home() {
   const featuredPosts = blogPosts.slice(0, 3);
@@ -52,32 +21,45 @@ export default function Home() {
       {/* Media + Marketing arm */}
       <MediaMarketing />
 
-      {/* Mission */}
+      {/* Core Services / Itinerary Pillars — locked v2.1 West Rand programme */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Our Mission</h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bitcoin">
+            Randfontein · Mohlakeng · West Rand, South Africa
+          </p>
+          <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
+            Core Services &amp; Itinerary
+          </h2>
           <p className="mt-6 text-lg text-muted-foreground">
-            We believe Bitcoin is the most important monetary invention in human history. Our mission is to make it accessible, understandable, and visible to everyone — not just those who already know about it.
+            Bitcoin Flagship is a sound-money-aligned circular economy built across Randfontein, Mohlakeng, and the wider West Rand.
           </p>
           <p className="mt-4 text-lg text-muted-foreground">
-            We do this by meeting people where they are: in their communities, in their classrooms, on their streets, and on their screens.
+            Learn skills. Earn sats. Spend them locally. Keep value circulating — no account needed, optional loyalty stamp ID.
           </p>
         </div>
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {pillars.map((pillar) => (
+        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {programmePillars.map((pillar) => (
             <div
-              key={pillar.title}
+              key={pillar.id}
               className="group rounded-xl border border-border bg-card p-6 transition-all hover:border-bitcoin/50 hover:shadow-lg hover:shadow-bitcoin/5"
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-bitcoin/10 text-bitcoin transition-colors group-hover:bg-bitcoin group-hover:text-background">
                 <pillar.icon className="h-6 w-6" />
               </div>
-              <h3 className="mt-4 text-lg font-semibold">{pillar.title}</h3>
+              <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-bitcoin">
+                {pillar.eyebrow}
+              </p>
+              <h3 className="mt-2 text-lg font-semibold">{pillar.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{pillar.description}</p>
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground/80">{pillar.detail}</p>
             </div>
           ))}
         </div>
+
+        <p className="mt-10 text-center text-sm text-muted-foreground">
+          Smartphone QR-first, with <span className="font-medium text-foreground">USSD Feature-Phone Access (In Pilot)</span>.
+        </p>
       </section>
 
       {/* Community feed: real posts off the wall, never a mock social timeline */}
@@ -87,19 +69,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Blog */}
+      {/* Programme notes — locked v2.1 scope, no invented event recaps */}
       <section className="border-y border-border/60 bg-card/30">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="mb-12 flex items-end justify-between">
             <div>
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Latest Articles</h2>
-              <p className="mt-2 text-muted-foreground">News, education, and community updates.</p>
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Programme Notes</h2>
+              <p className="mt-2 text-muted-foreground">
+                Verified v2.1 scope across Randfontein, Mohlakeng, and the wider West Rand.
+              </p>
+              <p className="mt-2 text-sm text-muted-foreground">{EVENTS_EMPTY_STATE}</p>
             </div>
             <Link
               href="/blog"
               className="hidden items-center gap-2 text-sm font-semibold text-bitcoin hover:text-bitcoin-light sm:inline-flex"
             >
-              Read the blog
+              All programme notes
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -137,10 +122,10 @@ export default function Home() {
           <div className="relative">
             <Shield className="mx-auto h-12 w-12 text-bitcoin" />
             <h2 className="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">
-              Ready to join the movement?
+              Build the West Rand circular economy with us
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              Whether you are a Bitcoin veteran or just getting started, there is a place for you in the Bitcoin Flagship community.
+              Onboard your shop, stall, transport business, or hospitality venue into a sound-money-aligned network — no account needed, optional loyalty stamp ID.
             </p>
             <Link
               href="/contact"

@@ -41,7 +41,7 @@ export function StoryMenu() {
                 setActiveStory(story);
                 setOpen(false);
               }}
-              className="absolute bottom-0 left-0 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-bitcoin/35 bg-card/95 px-4 py-2.5 text-xs font-semibold text-foreground shadow-xl backdrop-blur transition-[transform,opacity] duration-500 hover:border-bitcoin hover:text-bitcoin sm:text-sm"
+              className="absolute bottom-0 left-0 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card/95 px-4 py-2.5 text-xs font-semibold text-foreground shadow-xl backdrop-blur transition-[transform,opacity] duration-500 hover:border-bitcoin hover:text-bitcoin sm:text-sm"
               style={{
                 transform: open ? poppedPositions[index] : 'translate3d(0, 0, 0) scale(0.6)',
                 opacity: open ? 1 : 0,
@@ -60,7 +60,7 @@ export function StoryMenu() {
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((current) => !current)}
-          className="relative inline-flex items-center gap-2.5 rounded-full border border-bitcoin/40 bg-foreground px-6 py-3.5 text-sm font-semibold text-background shadow-2xl transition hover:bg-bitcoin hover:text-background"
+          className="relative inline-flex items-center gap-2.5 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background shadow-2xl transition hover:bg-bitcoin hover:text-white"
         >
           {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           {open ? 'Close' : 'Menu'}

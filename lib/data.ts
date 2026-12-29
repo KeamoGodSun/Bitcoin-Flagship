@@ -1,7 +1,9 @@
 import {
   Users,
   GraduationCap,
-  Palette,
+  Monitor,
+  Sun,
+  Store,
   Megaphone,
   type LucideIcon,
 } from 'lucide-react';
@@ -55,113 +57,109 @@ export function eventsByDate(items: EventItem[]): Map<string, EventItem[]> {
   return map;
 }
 
+/** Honest event state — no invented dates, venues, or attendance figures. */
+export const EVENTS_EMPTY_STATE =
+  '0 confirmed dates published yet — next West Rand Market Day and workshop dates will appear here once locked';
+
 export const eventCategories: EventCategoryMeta[] = [
   {
     id: 'meetups',
-    label: 'Meetups',
+    label: 'Market Day & Meetups',
     icon: Users,
-    description: 'Regular community gatherings where Bitcoiners connect, share ideas, and welcome newcomers.',
+    description:
+      'West Rand Market Day and local community gatherings where sats are earned, spent, and redeemed in one place.',
   },
   {
     id: 'education',
-    label: 'Educational Programs',
+    label: 'AuB Labs Education',
     icon: GraduationCap,
-    description: 'Workshops and courses covering everything from the basics of self-custody to advanced Lightning Network topics.',
+    description:
+      'Hands-on training at AuB Labs Centre in coding, robotics, drones, electricity, solar mining, game theory, and financial literacy.',
   },
   {
     id: 'murals',
-    label: 'Murals & Billboards',
-    icon: Palette,
-    description: 'Public art and billboard campaigns bringing Bitcoin visibility to the streets of major cities.',
+    label: 'Billboards & Public Screens',
+    icon: Monitor,
+    description:
+      'West Rand high-visibility digital billboards and public screens for Bitcoin education, Market Day promotion, and local merchant awareness.',
   },
   {
     id: 'campaigns',
-    label: 'Social Media Campaigns',
+    label: 'Community Campaigns',
     icon: Megaphone,
-    description: 'Coordinated online campaigns to amplify the Bitcoin message across social platforms.',
+    description:
+      'Sound-money-aligned outreach across Randfontein, Mohlakeng, and the wider West Rand — no account needed, optional loyalty stamp ID.',
   },
 ];
 
-export const events: EventItem[] = [
+/**
+ * Intentionally empty until dates are locked.
+ *
+ * The schema stays intact for the calendar, timeline, and .ics export, but we
+ * will not publish invented meetups, US venues, or speculative dates.
+ */
+export const events: EventItem[] = [];
+
+/** The five locked v2.1 programme pillars for Randfontein, Mohlakeng, and the wider West Rand. */
+export interface ProgrammePillar {
+  id: string;
+  icon: LucideIcon;
+  eyebrow: string;
+  title: string;
+  description: string;
+  detail: string;
+}
+
+export const programmePillars: ProgrammePillar[] = [
   {
-    id: 'monthly-meetup-oct',
-    title: 'Monthly Bitcoin Meetup — Downtown',
-    date: '2026-10-12',
-    location: 'Downtown Community Center',
+    id: 'base-system-100',
+    icon: Store,
+    eyebrow: 'EARN · Street & Market Commerce',
+    title: 'B.A.S.E. System 100',
     description:
-      'Our flagship monthly meetup featuring a guest speaker, open Q&A, and networking. All levels welcome.',
-    category: 'meetups',
-    programId: 'meet-ups',
+      'Neighborhood shops, spazas, food vendors, and market stalls accept Lightning payments via their own Blink or Lightning QR at the till, or ZAR settlement — no account needed, optional loyalty stamp ID.',
+    detail:
+      'Tier 0 vouchers in R10, R20, R50, R100, and R200 denominations, capped at R500 per batch and R500/day per participating shop, with R22–R100 qualifying spend. Au10 gives 10% off (capped at R10) on every 10th qualifying visit; Au100 unlocks a free basket up to the 99-visit integer average (capped at R100). Smartphone QR-first, with USSD Feature-Phone Access (In Pilot).',
   },
   {
-    id: 'beginners-night-oct',
-    title: 'Bitcoin Beginners Night',
-    date: '2026-10-26',
-    location: 'Central Library, Room 3B',
+    id: 'billboards-screens',
+    icon: Monitor,
+    eyebrow: 'AWARENESS · West Rand',
+    title: 'Digital Billboards & Public Screens',
     description:
-      'A relaxed, jargon-free introduction to Bitcoin. Bring a friend who keeps asking you about it.',
-    category: 'meetups',
-    programId: 'meet-ups',
+      'High-visibility digital billboards and public screens across Randfontein, Mohlakeng, and the wider West Rand.',
+    detail:
+      'Used for sound-money-aligned Bitcoin education, Market Day promotion, and local merchant and partner awareness — putting value circulation where people already move every day.',
   },
   {
-    id: 'lightning-workshop-nov',
-    title: 'Lightning Network Hands-On Workshop',
-    date: '2026-11-03',
-    location: 'Innovation Hub, Tech District',
+    id: 'aub-labs',
+    icon: GraduationCap,
+    eyebrow: 'LEARN · AuB Labs Centre',
+    title: 'AuB Labs Centre',
     description:
-      'Set up your own Lightning node, open channels, and make your first on-chain payment in person.',
-    category: 'education',
-    programId: 'lightning-bootcamp',
+      'Hands-on fellowships and training in coding, robotics, drones, electricity, solar mining education, game theory, and financial literacy.',
+    detail:
+      'A grassroots youth tech and sound-money hub connecting learners to real work and earning opportunities across the West Rand.',
   },
   {
-    id: 'self-custody-masterclass-nov',
-    title: 'Self-Custody & Security Masterclass',
-    date: '2026-11-17',
-    location: 'Online (Zoom)',
+    id: 'sunsats-solar-mining',
+    icon: Sun,
+    eyebrow: 'ENERGY · Solar Mining Pilots',
+    title: 'Sunsats Solar Mining',
     description:
-      'Learn hardware wallet setup, multisig configurations, and best practices for securing your stack.',
-    category: 'education',
-    programId: 'trezor-academy',
+      'Off-grid and curtailed solar-powered mining pilots at farms, lodges, resorts, and reserves.',
+    detail:
+      'Turning unused solar capacity into Bitcoin mining revenue and hands-on power education, with local hospitality and farm partners in the supply loop.',
   },
   {
-    id: 'mural-unveiling-oct',
-    title: 'Bitcoin Mural Unveiling — River District',
-    date: '2026-10-20',
-    location: 'River District Wall, 4th & Main',
+    id: 'hospitality-tours-market-day',
+    icon: Store,
+    eyebrow: 'ENJOY · Hospitality & Culture',
+    title: 'Hospitality, Tours & Market Day',
     description:
-      'Join us for the unveiling of our largest mural yet — a 40-foot celebration of sound money.',
-    category: 'murals',
-    programId: 'murals-billboards',
-  },
-  {
-    id: 'billboard-launch-nov',
-    title: 'Highway Billboard Campaign Launch',
-    date: '2026-11-01',
-    location: 'I-95 Corridor',
-    description:
-      'Three billboards go live along the highway corridor. Come help us celebrate and document the launch.',
-    category: 'murals',
-    programId: 'murals-billboards',
-  },
-  {
-    id: 'stacksats-recap-oct',
-    title: '#StackSatsSeptember Recap Campaign',
-    date: '2026-10-01',
-    location: 'Online — X / Twitter',
-    description:
-      'A month-long social media campaign sharing stories from first-time dollar-cost averagers.',
-    category: 'campaigns',
-    programId: 'social-campaigns',
-  },
-  {
-    id: 'whitepaper-thunderclap-oct',
-    title: 'Bitcoin Whitepaper Day Thunderclap',
-    date: '2026-10-31',
-    location: 'Online — All Platforms',
-    description:
-      'Coordinated post storm celebrating the Bitcoin whitepaper anniversary. Sign up to participate.',
-    category: 'campaigns',
-    programId: 'social-campaigns',
+      'Lodges, resorts, and reserves connected through vouchers and event tickets for stays, tours, food, and experiences.',
+    detail:
+      'Linking local food, energy, and service suppliers into one circular economy, alongside the State Project Doccie currently in production.',
   },
 ];
 
@@ -181,58 +179,13 @@ export interface CommunityPost {
   sample?: boolean;
 }
 
-export const communityPosts: CommunityPost[] = [
-  {
-    id: 'c1',
-    author: 'Naledi K',
-    handle: '@naledistacks',
-    date: 'Sep 04, 2026',
-    content:
-      '27th birthday down. 27% of my 27 target stacked today. The birthday "gift to self" — I DCA, run my own node, and I finally taught my mom how to verify a transaction onchain. She watched the block explorer like it was magic. It kind of is.',
-    tags: ['First steps', 'Node running'],
-    sample: true,
-  },
-  {
-    id: 'c2',
-    author: 'Thabo M',
-    handle: '@thabo_runs_ln',
-    date: 'Sep 02, 2026',
-    content:
-      'Opened my first Lightning channel on mainnet after last month’s workshop. Paid for coffee with a 0-fee chained payment from my phone. Settled in under a second while the barista blinked. Lightning is not the future — it’s Tuesday.',
-    tags: ['Lightning', 'Node running'],
-    sample: true,
-  },
-  {
-    id: 'c3',
-    author: 'Sipho N',
-    handle: '@sipho_via_coldcard',
-    date: 'Aug 30, 2026',
-    content:
-      'Moved everything off the exchange into self-custody. The 3 weeks of reading and the paranoid re-checks of my seed phrase were worth it. Cold storage feels like freedom you can actually touch. Stay humble, stack sats.',
-    tags: ['Self-custody'],
-    sample: true,
-  },
-  {
-    id: 'c4',
-    author: 'Karabo B',
-    handle: '@karabo_dca',
-    date: 'Aug 26, 2026',
-    content:
-      'My employer asked how I’d like part of my salary — I asked for sats with a smile. They didn’t say no. Teaching my team one meme-able Bitcoin idea per week. Adoption is a conversation, not an event.',
-    tags: ['Education', 'DCA'],
-    sample: true,
-  },
-  {
-    id: 'c5',
-    author: 'Lerato D',
-    handle: '@lerato_paints_orange',
-    date: 'Aug 21, 2026',
-    content:
-      'Painted my first Bitcoin mural corner during the River District unveiling. A stranger stopped to ask "what’s that symbol?" — that question is the whole mission. 20 minutes later she was asking how to buy her first 5 percent.',
-    tags: ['Murals', 'Public art'],
-    sample: true,
-  },
-];
+/**
+ * Intentionally empty until real community posts land.
+ *
+ * No invented handles, stories, or engagement numbers — the wall reads from
+ * the community database and stays honest while it is empty.
+ */
+export const communityPosts: CommunityPost[] = [];
 
 export interface Merchant {
   id: string;
@@ -281,7 +234,7 @@ export const sampleMerchants: Merchant[] = [
     id: 's1',
     name: 'Sample name here',
     category: 'Food & drink',
-    area: 'Suburb name',
+    area: 'Mohlakeng',
     payment: 'Lightning',
     lightning: 'name@domain.example',
     note: 'One line on what they actually sell, in the same voice a shopkeeper would use.',
@@ -291,7 +244,7 @@ export const sampleMerchants: Merchant[] = [
     id: 's2',
     name: 'Another sample business',
     category: 'Art & printing',
-    area: 'City centre',
+    area: 'Randfontein',
     payment: 'On-chain',
     website: 'https://example.com',
     note: 'Shows the on-chain variant with a website link and no Lightning address.',
@@ -301,7 +254,7 @@ export const sampleMerchants: Merchant[] = [
     id: 's3',
     name: 'Longer business name to test truncation',
     category: 'Services',
-    area: 'Suburb name',
+    area: 'West Rand',
     payment: 'Lightning + on-chain',
     lightning: 'a-much-longer-name@domain.example',
     note: 'Used to check that long names, long addresses and the two payment badges all hold their line.',
@@ -311,7 +264,7 @@ export const sampleMerchants: Merchant[] = [
     id: 's4',
     name: 'Sample food spot',
     category: 'Food & drink',
-    area: 'Harbour',
+    area: 'Mohlakeng',
     payment: 'Lightning',
     note: 'No Lightning address and no website, so the card renders without the address row.',
     standing: 'claimed',
@@ -320,7 +273,7 @@ export const sampleMerchants: Merchant[] = [
     id: 's5',
     name: 'Sample hardware shop',
     category: 'Hardware',
-    area: 'City centre',
+    area: 'Randfontein',
     payment: 'On-chain',
     website: 'https://example.org',
     note: 'Second category row, used to confirm the category filter has more than one group to switch between.',
@@ -330,7 +283,7 @@ export const sampleMerchants: Merchant[] = [
     id: 's6',
     name: 'Sample education provider',
     category: 'Education',
-    area: 'Online',
+    area: 'West Rand',
     payment: 'Lightning',
     lightning: 'teach@domain.example',
     note: 'Online-only entry, to check an area value that is not a physical suburb.',
@@ -348,65 +301,79 @@ export interface BlogPost {
   content: string[];
 }
 
+/**
+ * Locked v2.1 programme notes — not event recaps or fabricated updates.
+ * No dates, attendance figures, or payment volumes are invented.
+ */
 export const blogPosts: BlogPost[] = [
   {
-    slug: 'africa-free-routing-lightning-bootcamp-jhb',
-    title: 'Recap: Africa Free Routing Lightning Bootcamp (Johannesburg Edition)',
+    slug: 'base-system-100-street-commerce',
+    title: 'B.A.S.E. System 100: Street & Market Commerce',
     excerpt:
-      'A hands-on Lightning bootcamp in Johannesburg focused on routing, channels, and real payments — part of the wider Africa Free Routing programme.',
-    date: 'Oct 12, 2026',
-    author: 'Education Team',
-    category: 'Education',
+      'Lightning till payments, Tier 0 vouchers, and merchant-funded Au10/Au100 loyalty across Randfontein, Mohlakeng, and the West Rand.',
+    date: 'Programme v2.1',
+    author: 'Bitcoin Flagship',
+    category: 'EARN',
     content: [
-      'The Africa Free Routing Lightning Bootcamp landed in Johannesburg with a simple goal: move Lightning from theory into practice. Alongside the wider Africa Free Routing programme, the Johannesburg edition gave participants a working understanding of how payments find their way across the network.',
-      'The session focused on the mechanics that matter day to day — running a node, opening and managing channels, understanding liquidity, and making real payments rather than relying on diagrams. Each step was framed around the decisions a person actually faces when they run Lightning themselves.',
-      'That practical focus is what makes a bootcamp different from a lecture. Questions about fees, channel capacity, and failed payments were worked through in the open, so newcomers could see how experienced operators think about the same problems.',
-      'Bootcamps like this sit alongside the Au∞₿ La₿s curriculum and our self-custody workshops under the Education wallet. The Johannesburg edition adds another group of people who can not only use Lightning, but explain and maintain it in their own communities.',
+      'B.A.S.E. System 100 connects neighborhood shops, spazas, food vendors, and market stalls into a sound-money-aligned circular economy. Merchants accept Lightning payments via their own Blink or Lightning QR at the till, or ZAR settlement — no account needed, optional loyalty stamp ID.',
+      'Tier 0 vouchers come in R10, R20, R50, R100, and R200 denominations, capped at R500 per batch and R500/day per participating shop, with R22 to R100 qualifying spend. Vouchers are redeemed locally so value keeps circulating in the community.',
+      'Au10 and Au100 loyalty are merchant-funded: every 10th qualifying visit unlocks 10% off (capped at R10), and every 100th visit unlocks a free basket up to the 99-visit integer average (capped at R100). Access is smartphone QR-first, with USSD Feature-Phone Access (In Pilot).',
     ],
   },
   {
-    slug: 'building-bitcoin-sisonke-mohlakeng-merchants',
-    title: 'Building Bitcoin Sisonke: Lessons from Onboarding Mohlakeng Merchants',
+    slug: 'digital-billboards-public-screens',
+    title: 'Digital Billboards & Public Screens',
     excerpt:
-      'What we learned working with local merchants and the Bitcoin Mohlakeng Society to grow a circular economy in Mohlakeng, Randfontein.',
-    date: 'Sep 15, 2026',
-    author: 'Community Team',
-    category: 'Community',
+      'High-visibility West Rand screens for Bitcoin education, Market Day promotion, and local merchant awareness.',
+    date: 'Programme v2.1',
+    author: 'Bitcoin Flagship',
+    category: 'Awareness',
     content: [
-      'Bitcoin Sisonke is a grassroots circular economy in Mohlakeng, Randfontein. The idea is straightforward: connect everyday residents with local merchants who accept Bitcoin, so sats earned in the community can be spent in the community.',
-      'A recent community and merchant mini-tour, hosted with the Bitcoin Mohlakeng Society and Student of Bitcoin, put that idea in front of the people who make it work — the shop owners and residents who decide whether a payment is genuinely useful.',
-      'The main lesson is that onboarding is relationship work. Merchants want to know how a payment will land, how it can be checked, and what happens when something goes wrong. Clear answers and patient, in-person help matter more than a good slogan.',
-      'The Bitcoin Mohlakeng Society was the first group to bring Bitcoin classes to the township, and that foundation shows. Collaborations like the mini-tour keep the focus on practical use rather than speculation — the measure of success is a resident paying a merchant and both sides feeling comfortable with it.',
+      'Digital billboards and public screens give the West Rand programme a visible presence in Randfontein, Mohlakeng, and surrounding communities.',
+      'Screens carry sound-money-aligned Bitcoin education, upcoming Market Day promotion once dates are locked, and awareness for participating local merchants and partners.',
+      'No screen campaign claims a live Lightning backend or publishes an unverified payment address; every payment path is documented in the programme rules.',
     ],
   },
   {
-    slug: 'empowering-women-in-business-with-sovereign-technology',
-    title: 'Empowering Women in Business with Sovereign Technology',
+    slug: 'aub-labs-centre-learning',
+    title: 'AuB Labs Centre: Skills to Income',
     excerpt:
-      'The Blooming Women Empowerment Conference brings women in business and startups together around tools that make financial sovereignty practical.',
-    date: 'Dec 05, 2026',
-    author: 'Events Team',
-    category: 'Events',
+      'Hands-on fellowships and training in coding, robotics, drones, electricity, solar mining, game theory, and financial literacy.',
+    date: 'Programme v2.1',
+    author: 'Bitcoin Flagship',
+    category: 'LEARN',
     content: [
-      'The Blooming Women Empowerment Conference is an annual gathering in Gauteng that celebrates women in business and startups who are driving change in their communities. It is also a place where sovereign technology stops being an abstract idea and becomes a practical business tool.',
-      'For entrepreneurs, the appeal of Bitcoin and other open technologies is control: who holds the money, who can move it, and who gets to set the terms. The conference creates room to talk about those questions alongside the everyday realities of running a business.',
-      'We are supporting this work through the Events & Conferences Wallet, alongside meetups, movie nights, and game days. In-person spaces are where curiosity turns into understanding, and where a first conversation can become a lasting relationship with the community.',
-      'Our role is to help with what we do best — education, tooling, and access — while the conference leads on the stories that matter. When women business owners adopt sovereign technology on their own terms, the effect reaches well beyond a single transaction.',
+      'AuB Labs Centre is the learning pillar of Bitcoin Flagship: practical fellowships and workshops that move learners from skills to income.',
+      'The curriculum covers coding, robotics, drones, electricity, solar mining education, game theory, and financial literacy, with earning opportunities and receipt-auditing roles aligned to B.A.S.E. System 100.',
+      'Learning is tied to real local activity in the West Rand rather than speculative promises.',
     ],
   },
   {
-    slug: 'mural-project-launch',
-    title: 'Painting the Town Orange: Our Mural Project Launches',
+    slug: 'sunsats-solar-mining-pilots',
+    title: 'Sunsats Solar Mining: Power into Income',
     excerpt:
-      'We are bringing Bitcoin to the streets. Our first mural goes up next month, and we want you involved.',
-    date: 'Aug 10, 2026',
-    author: 'Community Team',
-    category: 'Projects',
+      'Off-grid and curtailed solar-powered mining pilots at farms, lodges, resorts, and reserves.',
+    date: 'Programme v2.1',
+    author: 'Bitcoin Flagship',
+    category: 'Energy',
     content: [
-      'Art has always been a powerful tool for spreading ideas. That is why we are launching a mural project to bring Bitcoin imagery to public spaces across the city.',
-      'Our first mural — a 40-foot piece in the River District — will celebrate the concept of sound money. Local artists have already submitted designs, and the community voted on the winning concept.',
-      'But this is more than just paint on a wall. Each mural location becomes a meeting point, a conversation starter, and a visible signal that Bitcoin is here and it is for everyone.',
-      'We are looking for volunteers to help with painting, documentation, and organizing the unveiling events. Get in touch if you want to be part of it.',
+      'Sunsats evaluates and pilots solar-powered Bitcoin mining at farms, lodges, resorts, and reserves across the wider West Rand.',
+      'Off-grid and curtailed solar capacity is turned into mining revenue and hands-on power education, connecting energy hosts with the local circular economy.',
+      'Pilots are assessed on real site readiness and verified capacity, not on projected returns.',
+    ],
+  },
+  {
+    slug: 'hospitality-tours-market-day-doccie',
+    title: 'Hospitality, Tours & Market Day',
+    excerpt:
+      'Vouchers and event tickets linking lodges, resorts, and reserves with local food, energy, and service suppliers — plus the State Project Doccie.',
+    date: 'Programme v2.1',
+    author: 'Bitcoin Flagship',
+    category: 'ENJOY',
+    content: [
+      'The hospitality pillar connects lodges, resorts, and reserves through vouchers and event tickets for stays, tours, food, and experiences.',
+      'Those loops link local food, energy, and service suppliers into the same West Rand supply circuit that B.A.S.E. System 100 merchants use.',
+      'Market Day is being planned as a recurring local event where sats are earned, spent, and redeemed in one place, and the State Project Doccie is currently in production.',
     ],
   },
 ];

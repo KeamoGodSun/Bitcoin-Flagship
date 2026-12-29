@@ -12,11 +12,11 @@ export function DonateSection() {
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="mb-12 text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Fund the <span className="text-gradient-bitcoin">mission</span>
+            Fund the <span className="text-gradient-bitcoin">West Rand build</span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-            Every meetup, mural, class, and screening runs on donations. Pick a wallet and your sats go straight to
-            the community over the Lightning Network — no third parties, no middlemen.
+            Support the sound-money-aligned circular economy across Randfontein, Mohlakeng, and the wider West Rand.
+            Unverified wallets stay marked &ldquo;Address not published yet&rdquo; until a real receiving address is confirmed.
           </p>
         </div>
 
@@ -54,7 +54,7 @@ export function DonateSection() {
         </div>
 
         <p className="mt-10 text-center text-sm text-muted-foreground">
-          Donations are received in the open — see every payment live on the ⚡ wallet button below-right on any page.
+          No unverified Lightning addresses are published here. Wallet buttons stay disabled until a receiving address is confirmed.
         </p>
       </div>
     </section>

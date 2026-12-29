@@ -54,7 +54,7 @@ function Wall() {
         <p className="text-sm text-muted-foreground">
           {live
             ? 'Posts here are written by the public, and the counts are the real ones: likes are one per visitor, and sats only count once a payment settles.'
-            : 'Not connected yet. The posts below are samples and every count is switched off, because a wall that quotes invented numbers is worse than an empty one.'}
+            : 'Not connected yet. Every count is switched off, because a wall that quotes invented numbers is worse than an empty one.'}
         </p>
       </div>
 
@@ -99,7 +99,7 @@ function Wall() {
 
       {live && !loading && visitorPosts.length === 0 ? (
         <p className="mt-8 rounded-lg border border-dashed border-border bg-card/40 p-6 text-center text-sm text-muted-foreground">
-          No community posts yet. The five below are the ones we curated — be the first to add yours.
+          No community posts yet — real West Rand stories will appear here once the community database is connected.
         </p>
       ) : null}
 
@@ -156,7 +156,7 @@ export function CommunityHub() {
         <p className="mb-8 flex items-start gap-2 rounded-lg border border-dashed border-border bg-card/40 p-3 text-xs text-muted-foreground">
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span>
-            The wall is running on sample content. Live comments, likes and tip totals switch on once
+            The wall is empty until real posts land. Live comments, likes and tip totals switch on once
             <span className="font-mono"> NEXT_PUBLIC_SUPABASE_URL</span> and
             <span className="font-mono"> NEXT_PUBLIC_SUPABASE_ANON_KEY</span> are set and the migrations in
             <span className="font-mono"> supabase/migrations</span> have been applied.

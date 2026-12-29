@@ -34,7 +34,7 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/90 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2">
           <Image
@@ -55,7 +55,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-haspopup="menu"
             onClick={() => setOpen((current) => !current)}
-            className="inline-flex items-center gap-2 rounded-full border border-bitcoin/40 bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition hover:border-bitcoin hover:text-bitcoin"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground shadow-sm transition hover:border-bitcoin/50 hover:text-bitcoin"
           >
             Menu
             <ChevronDown className={cn('h-4 w-4 text-bitcoin transition-transform duration-300', open && 'rotate-180')} />
@@ -64,7 +64,7 @@ export function SiteHeader() {
           <div
             role="menu"
             className={cn(
-              'absolute right-0 top-[calc(100%+0.75rem)] min-w-[14rem] origin-top-right rounded-2xl border border-bitcoin/25 bg-card/95 p-2 shadow-2xl backdrop-blur transition-all duration-300',
+              'absolute right-0 top-[calc(100%+0.75rem)] min-w-[14rem] origin-top-right rounded-2xl border border-border bg-card/95 p-2 shadow-2xl backdrop-blur transition-all duration-300',
               open ? 'translate-y-0 scale-100 opacity-100' : 'pointer-events-none -translate-y-2 scale-95 opacity-0'
             )}
           >

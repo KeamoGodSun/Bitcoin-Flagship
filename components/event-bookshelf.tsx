@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { Archive, CalendarPlus, MapPin, Radio } from 'lucide-react';
-import { events, type EventItem } from '@/lib/data';
+import { events, EVENTS_EMPTY_STATE, type EventItem } from '@/lib/data';
 import {
   buildEventBookshelf,
   countEventStatuses,
@@ -83,7 +83,7 @@ export function EventBookshelf() {
         {nextEvent ? <NextUp event={nextEvent} now={now!} /> : null}
 
         {book.length === 0 ? (
-          <p className="mt-10 text-sm text-muted-foreground">Nothing on the shelf yet — check back soon.</p>
+          <p className="mt-10 text-sm text-muted-foreground">{EVENTS_EMPTY_STATE}</p>
         ) : (
           <div className="mt-12 space-y-12">
             {book.map((entry) => (

@@ -72,7 +72,7 @@ export function WelcomePopup() {
         </button>
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bitcoin">Quick one</p>
         <h2 id="welcome-title" className="mt-4 font-display text-3xl leading-tight sm:text-4xl">
-          What&rsquo;s your first name?
+          Quick one — what&rsquo;s your first name?
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           Just your first name. It makes the site a little more yours.
