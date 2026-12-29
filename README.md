@@ -1,115 +1,56 @@
-# ₿itcoin Flagship
+# Bitcoin Flagship
 
-Grassroots Bitcoin adoption community site — built with Next.js 13, React 18, Tailwind CSS, and shadcn/ui.
+**Learn • Earn • Enjoy — Own the Piece of the Build.**
 
-## About
+`HOUSE = pitch (House Randfontein) | CENTRE = learn (AuB Labs Development Centre) | STREET = spend (B.A.S.E Systems Street)`
 
-Bitcoin Flagship is a community-driven movement accelerating Bitcoin adoption through meetups, education, public art, and social campaigns. The site includes a **Community Wall** where bitcoin-only stories can be shared, liked, and tipped in sats over the Lightning Network.
+Bitcoin Flagship is a multifaceted, grassroots Bitcoin community development project active across South Africa, with a strong operational base and pull in **Randfontein, West Rand**. Rather than treating education, commerce, energy, and culture as separate silos, we connect them through **one curriculum, one platform, one money story, one QCTO Layer 1 standard, and one venue calendar**.
 
-## Features
+---
 
-- Pages: Home, About, Events, Community Wall, Blog (+ individual posts), Contact
-- **Lightning tipping** — QR invoice modal + Lightning address in the footer
-- **Community Wall** — bitcoin-only UGC feed with live likes and sats tips
-- Provider abstraction: `mock` (default), `lnd`, or `btcpayserver`
+## Core Architecture: The 3 Pillars
 
-## Tech Stack
+### 1. LEARN — Education & Practical Tech (`CENTRE = learn`)
+Anchored at **AuB Labs Development Centre** (`House Randfontein`) under a **QCTO Layer 1** aligned standard:
+1. **AuB Labs Development Centre** — Practical technical training and community labs (`House Randfontein`).
+2. **Coding** — Software development, open-source tooling, and digital literacy.
+3. **Robotics** — Hands-on hardware engineering and automation.
+4. **Droning** — Drone operations, mapping, and applied aerial tech.
+5. **Mining + Electricity** — Bitcoin mining fundamentals, energy load management, and power infrastructure.
+6. **Au Economics** — Sound money, scarcity, and long-term savings principles.
+7. **Financial Literacy** — Budgeting, saving, ledgering, vouchers, and proof-of-reserves discipline.
 
-- **Next.js 13.5** (App Router, static generation + API routes)
-- **React 18**
-- **Tailwind CSS 3** + shadcn/ui components
-- **Lucide** icons
-- **qrcode.react** for Lightning invoice QR codes
+### 2. EARN — Circular Economy & Infrastructure (`STREET = spend`)
+*Spend it. Grow it. Keep it local.*
+1. **B.A.S.E Systems Street** — Physical street-level commerce and local Bitcoin circular economy hub.
+2. **Market Merchants** — Everyday retail and informal traders accepting Bitcoin.
+3. **Sunsats** — Solar-powered Bitcoin mining farms and clean energy generation.
+4. **Lodges & Resorts** — Hospitality and tourism properties integrated into the local Bitcoin economy.
+5. **Reserves** — Essential community reserves covering food, energy, and hygiene.
+6. **Vouchers** — Accessible local payment and onboarding vouchers.
+7. **Tickets** — Event, workshop, and venue access ticketing.
 
-## Getting Started
+### 3. ENJOY — Culture, Media & Visibility (`HOUSE = pitch`)
+*Come for learning. Stay for life.*
+1. **Tours & Roadtrips** — Guided community tours, regional activations, and site visits.
+2. **Expos** — Public exhibitions, product showcases, and live demonstrations.
+3. **Media & Doccie** — Documentary storytelling, video production, and grassroots reporting.
+4. **Hospitality Venues** — Community gathering spaces and partner venues.
+5. **Digital Billboards & Signage** — Digital and physical out-of-home displays providing rotating ad space and exposure across different project fields while generating additional commercial and partner revenue.
+6. **Good People. Great Stories.** — Culture, community events, and shared progress.
 
-```bash
-npm install
-npm run dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the site.
+## Ecosystem Repositories
 
-## Lightning Tipping
+* **[Bitcoin-Flagship](https://github.com)** — Core architecture, brand system, and multi-pillar overview (`bitcoinflagship.com`).
+* **[Bitcoin-Flagship-2026-EARN](https://github.com)** — Circular economy commerce, merchant infrastructure, vouchers, tickets, and revenue/reward flows.
+* **[bitcoin-flagship-south-africa-2026](https://github.com)** — Regional South African rollout anchored in Randfontein, West Rand.
 
-The site ships in **mock mode** by default so you can test the full tip flow (including a "Simulate payment" button).
+---
 
-To take real payments, set the provider and credentials — either via `.env.local` locally or as environment variables on Vercel:
+## Operational Base & Contact
 
-```bash
-# mock | lnd | btcpayserver
-LIGHTNING_PROVIDER=lnd
-
-# For LND (REST API)
-LND_HOST=https://your-node:8080
-LND_MACAROON=0201036c6e6432...
-LND_TLS_CERT=<base64 of tls.cert>
-
-# For BTCPay Server
-BTCPAY_URL=https://btcpay.yourdomain.com
-BTCPAY_API_KEY=<api key>
-BTCPAY_STORE_ID=<store id>
-
-# Public Lightning address shown in the footer
-NEXT_PUBLIC_LIGHTNING_ADDRESS=tips@bitcoinflagship.org
-
-# Canonical site URL (fixes social metadata previews)
-NEXT_PUBLIC_SITE_URL=https://bitcoinflagship.com
-```
-
-See `.env.example` for the full list.
-
-## API Routes
-
-| Route | Purpose |
-| ----- | ------- |
-| `POST /api/lightning/invoice` | Generate a Lightning invoice (returns bolt11 + QR payload) |
-| `POST /api/lightning/verify` | Check payment status for an invoice |
-| `POST /api/lightning/simulate` | Mark an invoice paid (mock mode only) |
-
-## Scripts
-
-| Command           | Description             |
-| ----------------- | ----------------------- |
-| `npm run dev`     | Start the dev server    |
-| `npm run build`   | Production build        |
-| `npm run start`   | Serve production build  |
-| `npm run lint`    | Run ESLint              |
-| `npm run typecheck` | Run TypeScript check  |
-
-## Content
-
-All site content (events, blog posts, community posts, categories) lives in **`lib/data.ts`** as plain static data — edit that file to update the site. The logo is in **`public/logo.png`**.
-
-The course lives in **`lib/course-data.ts`**. Levels with `published: false` stay out of `/learn`, and their written lessons are only reachable at `/learn/preview/[level]/[lesson]`.
-
-### Gating the draft preview
-
-`/learn/preview` renders unpublished lessons as **statically generated HTML**, so the lesson text is baked into the build output and the URLs are guessable — `noindex` is a crawler hint, not a lock. `middleware.ts` puts HTTP basic auth in front of the whole prefix.
-
-```bash
-# Server only. Required on the deployment, otherwise the route 404s in production.
-PREVIEW_BASIC_AUTH_USER=<reviewer>
-PREVIEW_BASIC_AUTH_PASSWORD=<long password>
-```
-
-With both set, the browser prompts for credentials on `/learn/preview/*`. With both unset, the route stays open in `next dev` for local review and returns 404 in production — so a forgotten variable fails closed instead of leaking drafts. Setting only one of the two is treated as unset.
-
-## Deployment
-
-Deployed on **Vercel** (`vercel.json`). A `netlify.toml` is also present if you ever want to switch to Netlify.
-
-## Custom Domain (bitcoinflagship.com)
-
-The site is configured to run on **https://bitcoinflagship.com**. To go live:
-
-1. **DNS** — at your registrar, add:
-   | Type  | Name      | Value                 |
-   | ----- | --------- | --------------------- |
-   | A     | `@`       | `76.76.21.21`         |
-   | AAAA  | `@`       | `2606:4700::6810:84e5`|
-   | CNAME | `www`     | `cname.vercel-dns.com`|
-2. **Vercel** — Settings → Domains: add `bitcoinflagship.com` + `www`, set a redirect canonical URL.
-3. **Verify** — open the **Domain Setup** page (`/domain-setup`) from the live domain and confirm all checks are green.
-
-Also see `.env.local` / env vars (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_LIGHTNING_ADDRESS`).
+* **Location:** Randfontein, West Rand, South Africa (`@ AuB Labs • House Randfontein • B.A.S.E Systems Street`)
+* **Website:** `bitcoinflagship.com`
+* **Verification:** Full resume and merchant references available on request.
