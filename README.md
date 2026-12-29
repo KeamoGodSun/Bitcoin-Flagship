@@ -1,51 +1,51 @@
-# ₿itcoin Flagship — South Africa 2026 🇿🇦
+# ₿itcoin Flagship
 
-**Grassroots Bitcoin education, merchant adoption, and Digital Billboards across South Africa in 2026.**
+**Accelerating grassroots Bitcoin adoption through editorial design, Digital Billboards, local meetups, and open-source education.**
 
-bitcoin-flagship-south-africa-2026 coordinates local activations, community workshops, circular economy onboarding, and outdoor digital media campaigns tailored for South African cities, townships, and transit corridors.
-
----
-
-## 📍 2026 Regional Focus
-
-* **Urban & Transit Digital Billboards:** High-visibility LED billboard placements across major commuter routes, malls, and city centres (Johannesburg, Pretoria, Cape Town, Durban, and surrounding hubs).
-* **Everyday Spending & Circular Economy:** Practical onboarding focused on spending sats at everyday South African retailers, informal traders, and local businesses via Lightning.
-* **Multilingual Educational Outreach:** Localised creatives and beginner workshops accessible across South African communities.
-* **EARN Campaign Integration:** Connecting local billboard viewers and meetup attendees to the **2026 EARN** Lightning reward flow.
+Bitcoin Flagship is a community-driven initiative bringing high-contrast, editorial-grade Bitcoin visibility into everyday public spaces—combining physical activations and digital out-of-home (DOOH) media with hands-on onboarding.
 
 ---
 
-## 📺 South Africa Digital Billboards
+## 🌐 Ecosystem Repositories
 
-Our regional **Digital Billboards** deployment adapts the global Bitcoin Flagship creative kit for local screens and audiences:
-
-* **Localised Messaging & ZAR Context:** Creatives highlighting everyday utility, remittance savings, and rand-to-satoshi awareness.
-* **Commuter & Mall Screen Specs:** Pre-formatted loops tailored to standard South African DOOH roadside gantries, taxi rank screens, and shopping centre displays.
-* **QR Landing Flows:** Directs scanners to local South African meetup schedules, beginner wallet guides, and active 2026 EARN reward drops.
+* **[Bitcoin-Flagship](https://github.com/KeamoGodSun/Bitcoin-Flagship)** — Core brand system, editorial black-and-gold visual assets, global campaign playbooks, and Digital Billboard creative kits.
+* **[Bitcoin-Flagship-2026-EARN](https://github.com)** — Reward mechanics, Lightning micro-payout workflows, and scan-to-earn campaign tools.
+* **[bitcoin-flagship-south-africa-2026](https://github.com)** — Regional South African rollout, local merchant onboarding, and ZAR/Lightning integration guides.
 
 ---
 
-## 🚀 Local Setup
+## 📺 Digital Billboards Initiative
 
-    git clone https://github.com
-    cd bitcoin-flagship-south-africa-2026
+Our **Digital Billboards** program turns high-traffic urban LED screens, transit hubs, and commuter corridors into interactive Bitcoin onboarding touchpoints.
+
+### Key Features
+* **Editorial Black & Gold Visual System:** High-contrast, legibility-first motion loops and static creatives built specifically for bright outdoor LED displays and indoor transit screens.
+* **Multi-Format Display Templates:** Ready-to-deploy 16:9, 9:16, and custom LED aspect-ratio loops (MP4/WebM) with safe-zone overlays.
+* **Live On-Chain & Lightning Tickers:** Optional data layers displaying real-time block height, mempool fee rates, and satoshi-per-fiat conversions.
+* **Scan-to-Learn & Earn QR Triggers:** Dynamic QR codes linking passersby directly to beginner wallets, local meetups, or the **2026 EARN** onboarding flow.
+
+---
+
+## 🚀 Getting Started
+
+1. **Clone the repository:**
+
+    git clone https://github.com/KeamoGodSun/Bitcoin-Flagship.git
+    cd Bitcoin-Flagship
+
+2. **Install dependencies:**
+
     npm install
+
+3. **Run the local development server:**
+
     npm run dev
 
 ---
 
-## 🤝 Get Involved (South Africa)
+## 🤝 Contributing
 
-* **Host a Meetup or Workshop:** Open a PR with your city, venue, and date.
-* **Sponsor or Place a Digital Billboard:** Check the billboard specs directory for screen dimensions, loop durations, and co-op placement guidelines.
-* **Translate & Localise:** Help adapt creatives and beginner guides into isiZulu, isiXhosa, Afrikaans, Sepedi, Sesotho, and Setswana.
-
----
-
-## 🔗 Ecosystem Links
-
-* **[Bitcoin-Flagship](https://github.com/KeamoGodSun/Bitcoin-Flagship)** — Core repository & global Digital Billboard templates.
-* **[Bitcoin-Flagship-2026-EARN](https://github.com)** — Lightning reward distribution & QR claim engine.
+We welcome designers, motion artists, developers, and local organisers. Open a pull request against `main` (or your active feature branch) with new billboard resolutions, translated copy, or regional campaign templates.
 
 ## 📄 License
 
