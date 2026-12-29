@@ -1,51 +1,51 @@
-# ₿itcoin Flagship
+# ₿itcoin Flagship — 2026 EARN
 
-**Accelerating grassroots Bitcoin adoption through editorial design, Digital Billboards, local meetups, and open-source education.**
+**Learn-to-earn, scan-to-earn, and grassroots satoshi distribution infrastructure for the 2026 Bitcoin Flagship campaign.**
 
-Bitcoin Flagship is a community-driven initiative bringing high-contrast, editorial-grade Bitcoin visibility into everyday public spaces—combining physical activations and digital out-of-home (DOOH) media with hands-on onboarding.
-
----
-
-## 🌐 Ecosystem Repositories
-
-* **[Bitcoin-Flagship](https://github.com/KeamoGodSun/Bitcoin-Flagship)** — Core brand system, editorial black-and-gold visual assets, global campaign playbooks, and Digital Billboard creative kits.
-* **[Bitcoin-Flagship-2026-EARN](https://github.com)** — Reward mechanics, Lightning micro-payout workflows, and scan-to-earn campaign tools.
-* **[bitcoin-flagship-south-africa-2026](https://github.com)** — Regional South African rollout, local merchant onboarding, and ZAR/Lightning integration guides.
+Bitcoin-Flagship-2026-EARN powers the interactive reward layer behind our meetups, web campaigns, and **Digital Billboards**—enabling newcomers to claim their first sats seamlessly over the Lightning Network.
 
 ---
 
-## 📺 Digital Billboards Initiative
+## 🎯 Core Objectives
 
-Our **Digital Billboards** program turns high-traffic urban LED screens, transit hubs, and commuter corridors into interactive Bitcoin onboarding touchpoints.
-
-### Key Features
-* **Editorial Black & Gold Visual System:** High-contrast, legibility-first motion loops and static creatives built specifically for bright outdoor LED displays and indoor transit screens.
-* **Multi-Format Display Templates:** Ready-to-deploy 16:9, 9:16, and custom LED aspect-ratio loops (MP4/WebM) with safe-zone overlays.
-* **Live On-Chain & Lightning Tickers:** Optional data layers displaying real-time block height, mempool fee rates, and satoshi-per-fiat conversions.
-* **Scan-to-Learn & Earn QR Triggers:** Dynamic QR codes linking passersby directly to beginner wallets, local meetups, or the **2026 EARN** onboarding flow.
+* **Frictionless First Sats:** Convert passive viewers into active Bitcoin users via instant Lightning payouts (LNURL-withdraw and Lightning Addresses).
+* **Billboard-to-Wallet Conversion:** Pair public **Digital Billboards** with time-bound QR codes that reward passersby for completing a 60-second Bitcoin primer.
+* **Sybil-Resistant Distribution:** Rate-limiting, rotating QR payloads, and anti-bot checks to protect public screen reward pools.
 
 ---
 
-## 🚀 Getting Started
+## 📺 Digital Billboards Integration
 
-1. **Clone the repository:**
+When deployed alongside **Digital Billboards**, the 2026 EARN module supports:
 
-    git clone https://github.com/KeamoGodSun/Bitcoin-Flagship.git
-    cd Bitcoin-Flagship
+* **Rotating QR Payloads:** Time-synced QR codes designed for 10–15 second billboard ad slots so live viewers in front of the screen can claim rewards.
+* **Campaign Attribution:** Track scan rates, module completions, and sats claimed per billboard location and time slot.
+* **Instant Wallet Onboarding:** Guided deep-links for first-time users setting up a beginner Lightning wallet.
 
-2. **Install dependencies:**
+---
 
+## ⚙️ Quick Setup
+
+1. **Clone and install:**
+
+    git clone https://github.com
+    cd Bitcoin-Flagship-2026-EARN
     npm install
 
-3. **Run the local development server:**
+2. **Configure environment variables:**
+
+    cp .env.example .env
+
+3. **Start the development server:**
 
     npm run dev
 
 ---
 
-## 🤝 Contributing
+## 🔗 Related Repositories
 
-We welcome designers, motion artists, developers, and local organisers. Open a pull request against `main` (or your active feature branch) with new billboard resolutions, translated copy, or regional campaign templates.
+* **[Bitcoin-Flagship](https://github.com/KeamoGodSun/Bitcoin-Flagship)** — Main campaign hub and Digital Billboard creative assets.
+* **[bitcoin-flagship-south-africa-2026](https://github.com)** — South African regional deployment and ZAR-focused earn flows.
 
 ## 📄 License
 
