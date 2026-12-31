@@ -1,5 +1,4 @@
 import { Wallet as WalletIcon, GraduationCap, Calendar, Megaphone, Film, type LucideIcon } from 'lucide-react';
-import { siteConfig } from '@/lib/config';
 import { programsForGroup, type WalletGroupId, type WalletProgram } from '@/lib/programs';
 
 export type { WalletGroupId, WalletProgram };
@@ -22,21 +21,20 @@ export interface WalletGroup {
 }
 
 /**
- * Resolves a wallet's published address, or '' when we do not have one.
+ * Resolves a wallet's explicitly published address, or '' when we do not have one.
  *
- * We deliberately do not derive addresses from the domain any more. A guess
- * like `documentary@bitcoinflagship.com` renders as a real, copyable wallet
- * and would quietly swallow money sent to it, so an unknown wallet resolves
- * to '' and the interface says it is not published yet.
+ * No address is inferred from the domain or from site defaults. An address is
+ * only published when set through an explicit env variable or the per-wallet
+ * override, so every unverified funding bucket shows "Address not published yet"
+ * instead of an address nobody has confirmed we can receive on.
  */
 export function walletAddress(walletId: WalletGroupId): string {
-  if (walletId === 'flagship') return siteConfig.lightningAddress;
-
   const overrides = parseAddressOverrides();
   const override = overrides[walletId];
-  if (override) return override;
+  if (override) return String(override).trim();
 
-  if (walletId === 'documentary') return siteConfig.documentaryLightningAddress;
+  if (walletId === 'flagship') return (process.env.NEXT_PUBLIC_LIGHTNING_ADDRESS || '').trim();
+  if (walletId === 'documentary') return (process.env.NEXT_PUBLIC_DOCUMENTARY_LIGHTNING_ADDRESS || '').trim();
 
   return '';
 }
@@ -61,7 +59,7 @@ const walletGroupBase: Omit<WalletGroup, 'programs' | 'configured'>[] = [
     id: 'flagship',
     name: '₿itcoin Flagship',
     shortName: 'Flagship',
-    description: 'Support the overall movement — meetups, education, public art, and campaigns.',
+    description: 'Support the sound-money-aligned circular economy across Randfontein, Mohlakeng, and the wider West Rand.',
     memo: 'Bitcoin Flagship tip',
     defaultAmount: 2100,
     icon: WalletIcon,
@@ -70,16 +68,16 @@ const walletGroupBase: Omit<WalletGroup, 'programs' | 'configured'>[] = [
     id: 'education',
     name: 'Education Wallet',
     shortName: 'Education',
-    description: 'Fund learning programs: first-time courses, wallet academies, and Lightning bootcamps.',
+    description: 'Fund AuB Labs Centre training in coding, robotics, drones, electricity, solar mining, game theory, and financial literacy.',
     memo: 'Bitcoin Flagship — Education',
     defaultAmount: 5000,
     icon: GraduationCap,
   },
   {
     id: 'events',
-    name: 'Events Wallet',
+    name: 'Events & Conferences Wallet',
     shortName: 'Events',
-    description: 'Fund in-person moments: meet-ups, movie screenings, and game days.',
+    description: 'Fund West Rand Market Day, workshops, and community gatherings once dates are locked.',
     memo: 'Bitcoin Flagship — Events',
     defaultAmount: 5000,
     icon: Calendar,
@@ -88,7 +86,7 @@ const walletGroupBase: Omit<WalletGroup, 'programs' | 'configured'>[] = [
     id: 'activation',
     name: 'Activation & Awareness Wallet',
     shortName: 'Awareness',
-    description: 'Fund public outreach: merchant on-boarding, billboards, murals, and campaigns.',
+    description: 'Fund B.A.S.E. System 100 merchant onboarding and West Rand digital billboards and public screens.',
     memo: 'Bitcoin Flagship — Activation & Awareness',
     defaultAmount: 5000,
     icon: Megaphone,
@@ -97,7 +95,7 @@ const walletGroupBase: Omit<WalletGroup, 'programs' | 'configured'>[] = [
     id: 'documentary',
     name: 'Documentary Wallet',
     shortName: 'Doccie',
-    description: 'Fund production of the State Project documentary now being filmed.',
+    description: 'Fund production of the State Project Doccie — camera and sound gear, travel, and post-production.',
     memo: 'Bitcoin Flagship — State Project Doccie',
     defaultAmount: 5000,
     icon: Film,

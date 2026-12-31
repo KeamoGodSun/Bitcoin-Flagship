@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { CalendarPlus, ChevronLeft, ChevronRight, MapPin, Zap } from 'lucide-react';
-import { events, eventCategories } from '@/lib/data';
+import { events, eventCategories, EVENTS_EMPTY_STATE } from '@/lib/data';
 import { downloadEventIcs, parseEventDate, toDayKey, formatEventDate } from '@/lib/ics';
 import { useWallet } from '@/components/wallet-provider';
 import { Button } from '@/components/ui/button';
@@ -253,7 +253,7 @@ export function EventSchedule() {
         <div className="mb-8 text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Project Timeline</h2>
           <p className="mt-3 text-muted-foreground">
-            Every meetup, program, and campaign on one timeline.
+            {EVENTS_EMPTY_STATE}
           </p>
         </div>
 

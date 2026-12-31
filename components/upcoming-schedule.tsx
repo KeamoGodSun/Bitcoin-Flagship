@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import Link from 'next/link';
 import { ArrowRight, CalendarClock, MapPin, Zap } from 'lucide-react';
-import { events, eventCategories } from '@/lib/data';
+import { events, eventCategories, EVENTS_EMPTY_STATE } from '@/lib/data';
 import { parseEventDate, formatEventDate, toDayKey } from '@/lib/ics';
 import { getProgram } from '@/lib/programs';
 import { useWallet } from '@/components/wallet-provider';
@@ -64,7 +64,7 @@ export function UpcomingSchedule({ limit = 6 }: { limit?: number }) {
         <div className="rounded-xl border border-border bg-card p-8 text-center">
           <CalendarClock className="mx-auto h-8 w-8 text-bitcoin" />
           <p className="mt-3 text-muted-foreground">
-            No upcoming events scheduled right now — check the full schedule soon.
+            {EVENTS_EMPTY_STATE}
           </p>
         </div>
       ) : (

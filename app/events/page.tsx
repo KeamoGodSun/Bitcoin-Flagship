@@ -2,9 +2,10 @@
 
 import { useState } from 'react';
 import { Calendar, MapPin, ArrowRight, Zap, LayoutGrid, CalendarClock } from 'lucide-react';
-import { events, eventCategories, type EventCategory } from '@/lib/data';
+import { events, eventCategories, EVENTS_EMPTY_STATE, type EventCategory } from '@/lib/data';
 import { useWallet } from '@/components/wallet-provider';
 import { EventSchedule } from '@/components/event-schedule';
+import { RoadmapCalendar } from '@/components/roadmap-calendar';
 import { Button } from '@/components/ui/button';
 import { getWalletGroup } from '@/lib/wallets';
 import { getProgram } from '@/lib/programs';
@@ -30,7 +31,7 @@ export default function EventsPage() {
               <span className="text-gradient-bitcoin">Events</span> &amp; Projects
             </h1>
             <p className="mt-6 text-lg text-muted-foreground">
-              Meetups, workshops, murals, and campaigns. Find an event near you and get involved.
+              West Rand Market Day, AuB Labs workshops, and community gatherings across Randfontein, Mohlakeng, and the wider West Rand.
             </p>
           </div>
         </div>
@@ -156,11 +157,13 @@ export default function EventsPage() {
         </div>
 
         {filteredEvents.length === 0 && (
-          <p className="mt-12 text-center text-muted-foreground">No events scheduled in this category yet. Check back soon.</p>
+          <p className="mt-12 text-center text-muted-foreground">{EVENTS_EMPTY_STATE}</p>
         )}
           </>
         )}
       </section>
+
+      <RoadmapCalendar />
     </div>
   );
 }

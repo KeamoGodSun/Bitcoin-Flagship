@@ -2,12 +2,21 @@
 
 import { useState } from 'react';
 import { Check, Copy, Zap } from 'lucide-react';
-import { siteConfig } from '@/lib/config';
+import { walletAddress } from '@/lib/wallets';
 
 export function LightningAddress() {
   const [copied, setCopied] = useState(false);
 
-  const address = siteConfig.lightningAddress;
+  const address = walletAddress('flagship');
+
+  if (!address) {
+    return (
+      <div className="flex items-center gap-2 rounded-lg border border-dashed border-border bg-card/40 px-3 py-2">
+        <Zap className="h-4 w-4 shrink-0 text-bitcoin" />
+        <span className="text-xs text-muted-foreground">Lightning Address — coming soon</span>
+      </div>
+    );
+  }
 
   const copyAddress = async () => {
     await navigator.clipboard.writeText(address);
