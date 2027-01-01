@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import { Check, Copy, ExternalLink, Search, Store, Zap } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -36,80 +37,104 @@ function CopyableAddress({ address }: { address: string }) {
 function StoreGrid({ listing, sample = false }: { listing: Merchant[]; sample?: boolean }) {
   return (
     <div className={cn('grid gap-4 sm:grid-cols-2 lg:grid-cols-3', sample ? 'mt-6' : 'mt-6')}>
-      {listing.map((merchant) => (
-        <article
-          key={merchant.id}
-          className={cn(
-            'flex flex-col gap-3 rounded-xl border bg-card p-5 transition-colors',
-            sample ? 'border-amber-500/40' : 'border-border hover:border-bitcoin/40',
-          )}
-        >
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <h3 className="truncate text-base font-semibold">{merchant.name}</h3>
-              <p className="mt-0.5 text-xs text-muted-foreground">{merchant.area}</p>
-            </div>
-            {sample ? (
-              <Badge
-                variant="secondary"
-                className="shrink-0 border-2 border-amber-500 bg-amber-500/20 text-[10px] uppercase tracking-wider text-amber-500"
-              >
-                Sample
-              </Badge>
-            ) : (
-              <Badge
-                variant="secondary"
-                className={cn(
-                  'shrink-0 text-[10px] uppercase tracking-wider',
-                  merchant.standing === 'verified'
-                    ? 'border-bitcoin/30 bg-bitcoin/10 text-bitcoin'
-                    : 'border-dashed border-border bg-transparent text-muted-foreground',
-                )}
-              >
-                {merchant.standing === 'verified' ? 'Verified' : 'Self-listed'}
-              </Badge>
-            )}
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            <Badge variant="secondary" className="border border-bitcoin/20 bg-bitcoin/5 text-bitcoin">
-              {merchant.category}
-            </Badge>
-            <Badge variant="secondary" className="border border-border bg-transparent text-muted-foreground">
-              <Zap className="mr-1 h-3 w-3 text-bitcoin" />
-              {merchant.payment}
-            </Badge>
-          </div>
-
-          <p className="text-sm leading-relaxed text-muted-foreground">{merchant.note}</p>
-
-          <div className="mt-auto space-y-2 pt-1">
-            {merchant.lightning ? (
-              sample ? (
-                <span className="inline-flex max-w-full items-center gap-2 rounded-md border border-dashed border-border bg-muted px-2.5 py-1.5">
-                  <span className="truncate font-mono text-xs text-muted-foreground">
-                    {merchant.lightning}
-                  </span>
-                </span>
+      {listing.map((merchant) => {
+        const localHref = merchant.website?.startsWith('/') ? merchant.website : null;
+        const cardClass = cn(
+          'flex flex-col gap-3 rounded-xl border bg-card p-5 transition-colors',
+          sample ? 'border-amber-500/40' : 'border-border hover:border-bitcoin/40',
+        );
+        const content = (
+          <>
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h3 className="truncate text-base font-semibold">{merchant.name}</h3>
+                <p className="mt-0.5 text-xs text-muted-foreground">{merchant.area}</p>
+              </div>
+              {sample ? (
+                <Badge
+                  variant="secondary"
+                  className="shrink-0 border-2 border-amber-500 bg-amber-500/20 text-[10px] uppercase tracking-wider text-amber-500"
+                >
+                  Sample
+                </Badge>
               ) : (
-                <CopyableAddress address={merchant.lightning} />
-              )
-            ) : null}
-            {merchant.website ? (
-              <a
-                href={merchant.website}
-                {...(merchant.website.startsWith('/')
-                  ? {}
-                  : { target: '_blank', rel: 'noopener noreferrer' })}
-                className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
-              >
-                {merchant.website.startsWith('/') ? 'View menu & order' : 'Visit website'}
-                <ExternalLink className="h-3 w-3" />
-              </a>
-            ) : null}
-          </div>
-        </article>
-      ))}
+                <Badge
+                  variant="secondary"
+                  className={cn(
+                    'shrink-0 text-[10px] uppercase tracking-wider',
+                    merchant.standing === 'verified'
+                      ? 'border-bitcoin/30 bg-bitcoin/10 text-bitcoin'
+                      : 'border-dashed border-border bg-transparent text-muted-foreground',
+                  )}
+                >
+                  {merchant.standing === 'verified' ? 'Verified' : 'Self-listed'}
+                </Badge>
+              )}
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              <Badge variant="secondary" className="border border-bitcoin/20 bg-bitcoin/5 text-bitcoin">
+                {merchant.category}
+              </Badge>
+              <Badge variant="secondary" className="border border-border bg-transparent text-muted-foreground">
+                <Zap className="mr-1 h-3 w-3 text-bitcoin" />
+                {merchant.payment}
+              </Badge>
+            </div>
+
+            <p className="text-sm leading-relaxed text-muted-foreground">{merchant.note}</p>
+
+            <div className="mt-auto space-y-2 pt-1">
+              {merchant.lightning ? (
+                sample ? (
+                  <span className="inline-flex max-w-full items-center gap-2 rounded-md border border-dashed border-border bg-muted px-2.5 py-1.5">
+                    <span className="truncate font-mono text-xs text-muted-foreground">
+                      {merchant.lightning}
+                    </span>
+                  </span>
+                ) : (
+                  <CopyableAddress address={merchant.lightning} />
+                )
+              ) : null}
+              {localHref ? (
+                <span
+                  className="block w-full bg-bitcoin text-background"
+                  style={{
+                    padding: '14px',
+                    borderRadius: '12px',
+                    fontWeight: 700,
+                    textAlign: 'center',
+                    marginTop: '16px',
+                  }}
+                >
+                  View menu &amp; order
+                  <ExternalLink className="ml-1.5 inline h-3 w-3 align-middle" />
+                </span>
+              ) : merchant.website ? (
+                <a
+                  href={merchant.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
+                >
+                  Visit website
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              ) : null}
+            </div>
+          </>
+        );
+
+        return localHref ? (
+          <Link key={merchant.id} href={localHref} className={cardClass}>
+            {content}
+          </Link>
+        ) : (
+          <article key={merchant.id} className={cardClass}>
+            {content}
+          </article>
+        );
+      })}
     </div>
   );
 }
