@@ -219,7 +219,19 @@ export interface Merchant {
  * Add entries here only for businesses that actually exist, and set `standing`
  * to match how far we have verified them.
  */
-export const merchants: Merchant[] = [];
+export const merchants: Merchant[] = [
+  {
+    id: 'ps-takeaways',
+    name: 'PS Takeaways',
+    category: 'Food & drink',
+    area: 'Mohlakeng',
+    payment: 'Lightning',
+    lightning: '',
+    website: '/ps-takeaways',
+    note: 'Order via WhatsApp. Pay via B.A.S.E. and get 250MB FREE Wi-Fi.',
+    standing: 'verified',
+  },
+];
 
 /**
  * Sample rows used only to review the directory's layout.

@@ -5,23 +5,9 @@ import { Check, Copy, ExternalLink, Search, Store, Zap } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { sampleMerchants, type Merchant } from '@/lib/data';
+import { merchants, sampleMerchants, type Merchant } from '@/lib/data';
 import { siteConfig } from '@/lib/config';
 import { cn } from '@/lib/utils';
-
-const merchants: Merchant[] = [
-  {
-    id: 'ps-takeaways',
-    name: 'PS Takeaways',
-    category: 'Food & drink',
-    area: 'Mohlakeng',
-    payment: 'Lightning',
-    lightning: '',
-    website: '/ps-takeaways',
-    note: 'Order via WhatsApp. Pay via B.A.S.E. and get 250MB FREE Wi-Fi.',
-    standing: 'verified',
-  },
-];
 
 function CopyableAddress({ address }: { address: string }) {
   const [copied, setCopied] = useState(false);
