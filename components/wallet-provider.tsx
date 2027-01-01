@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { WalletDialog } from '@/components/wallet-dialog';
-import { WalletFab } from '@/components/wallet-fab';
+
 import type { WalletGroupId } from '@/lib/wallets';
 
 interface WalletContextValue {
@@ -37,7 +37,6 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   return (
     <WalletContext.Provider value={value}>
       {children}
-      <WalletFab />
       <WalletDialog
         open={open}
         onOpenChange={setOpen}
