@@ -168,15 +168,15 @@ export default function PSTakeawaysPage() {
       <section className="relative overflow-hidden border-b border-[#FACC15]/35" style={{ borderColor: '#FACC15' }}>
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(224,180,74,0.18),_transparent_55%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,_rgba(0,0,0,0.2),_transparent_35%,_rgba(0,0,0,0.55))]" />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div className="relative mx-auto" style={{ maxWidth: '720px', margin: '0 auto', padding: '20px 16px 24px' }}>
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#FACC15]">
             <span className="inline-block align-middle mr-2 h-2 w-2 rounded-full" style={{ backgroundColor: '#EC4899' }} aria-hidden="true"></span>
             Randfontein · West Rand
           </p>
-          <h1 className="mt-5 font-display text-4xl font-bold tracking-tight text-[#FAFAFA] sm:text-5xl lg:text-6xl" style={{ color: '#FAFAFA' }}>
+          <h1 className="mt-5 font-display text-4xl font-bold tracking-tight text-[#FAFAFA] sm:text-5xl lg:text-6xl" style={{ color: '#FAFAFA', marginBottom: '16px', lineHeight: 1.4 }}>
             P.S. <span className="text-[#FF6B00]">Takeaways</span>
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#FAFAFA]/75 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#FAFAFA]/75 sm:text-lg" style={{ marginBottom: '16px', lineHeight: 1.4 }}>
             Fresh kotas, extras, and specials made to order. Build your order below and send it straight to us on WhatsApp.
           </p>
           <div className="mt-4 inline-block rounded-xl border px-4 py-3" style={{ borderColor: '#FACC15', backgroundColor: '#14532D' }}>
@@ -195,11 +195,11 @@ export default function PSTakeawaysPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <section className="mx-auto" style={{ maxWidth: '720px', margin: '0 auto', padding: '20px 16px 120px' }}>
         <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
           {/* Menu */}
           <div>
-            <div className="flex flex-col gap-4 rounded-2xl border border-[#FACC15]/35 bg-[#0d0d0d]/80 p-4 backdrop-blur sm:flex-row sm:items-end sm:justify-between" style={{ borderColor: '#FACC15' }}>
+            <div className="flex flex-col gap-4 rounded-2xl border bg-[#0d0d0d]/80 backdrop-blur sm:flex-row sm:items-end sm:justify-between" style={{ borderColor: '#FACC15', border: '1px solid #FACC15', padding: '18px', marginBottom: '16px', borderRadius: '16px' }}>
               <div className="w-full sm:max-w-sm">
                 <label htmlFor="menu-search" className="block text-xs font-semibold uppercase tracking-[0.18em] text-[#FAFAFA]/75">
                   Search menu
@@ -210,7 +210,8 @@ export default function PSTakeawaysPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search by name or number..."
-                  className="mt-2 w-full rounded-xl border border-[#FACC15]/35 bg-[#0A0A0C] px-4 py-3 text-sm text-[#FAFAFA] placeholder:text-[#FAFAFA]/70 outline-none transition focus:border-[#FACC15]/60 focus:ring-1 focus:ring-[#FACC15]/40"
+                  className="mt-2 w-full border bg-[#0A0A0C] text-[#FAFAFA] placeholder:text-[#FAFAFA]/70 outline-none transition focus:border-[#FACC15]/60 focus:ring-1 focus:ring-[#FACC15]/40"
+                  style={{ padding: '12px 16px', borderRadius: '999px', margin: '6px 6px 6px 0', fontSize: '16px', borderColor: '#FACC15' }}
                 />
               </div>
               <div className="flex flex-wrap gap-2">
@@ -219,11 +220,12 @@ export default function PSTakeawaysPage() {
                     key={cat}
                     type="button"
                     onClick={() => setActiveCategory(cat)}
-                    className={`rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition ${
+                    className={`border font-semibold uppercase tracking-[0.12em] transition ${
                       activeCategory === cat
                         ? 'border-[#FACC15] bg-[#FF6B00]/10 text-[#FF6B00]'
                         : 'border-[#FACC15]/35 bg-[#0a0a0a]/80 text-[#FAFAFA]/75 hover:border-[#FACC15]/40 hover:text-[#FAFAFA]'
                     }`}
+                    style={{ padding: '12px 16px', borderRadius: '999px', margin: '6px 6px 6px 0', fontSize: '16px', borderColor: '#FACC15' }}
                   >
                     {cat}
                   </button>
@@ -238,10 +240,10 @@ export default function PSTakeawaysPage() {
                 const headingBg = categoryIndex % 2 === 0 ? '#7F1D2D' : '#5C0A14';
                 return (
                   <div key={category}>
-                    <div className="mb-4 flex items-end justify-between gap-4 rounded-xl border px-4 py-3" style={{ backgroundColor: headingBg, borderColor: '#FACC15' }}>
+                    <div className="flex items-end justify-between gap-4 border" style={{ backgroundColor: headingBg, borderColor: '#FACC15', padding: '20px 18px', margin: '28px 0 16px', borderRadius: '16px' }}>
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-[0.22em]" style={{ color: '#FACC15' }}>Menu</p>
-                        <h2 className="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl" style={{ color: '#FAFAFA' }}>
+                        <h2 className="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl" style={{ color: '#FAFAFA', marginBottom: '8px', lineHeight: 1.4 }}>
                           {category}
                         </h2>
                       </div>
@@ -253,24 +255,28 @@ export default function PSTakeawaysPage() {
                         return (
                           <div
                             key={item.id}
-                            className="group rounded-2xl border p-4 transition-all"
+                            className="group transition-all"
                             style={{
-                              borderColor: qty > 0 ? '#FACC15' : '#14532D',
+                              border: '1px solid #FACC15',
+                              borderColor: '#FACC15',
                               backgroundColor: qty > 0 ? '#14532D' : '#065F46',
                               boxShadow: qty > 0 ? '0 10px 24px rgba(0,0,0,0.25)' : undefined,
+                              padding: '18px',
+                              marginBottom: '16px',
+                              borderRadius: '16px',
                             }}
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div className="min-w-0">
                                 <div className="flex items-center gap-2">
-                                  <span className="inline-flex h-7 min-w-[1.75rem] items-center justify-center rounded-md border px-1.5 text-[11px] font-bold" style={{ borderColor: '#FACC15', backgroundColor: '#7F1D2D', color: '#FACC15' }}>
+                                  <span className="text-[11px] font-bold" style={{ display: 'inline-block', padding: '4px 10px', borderRadius: '999px', marginRight: '8px', border: '1px solid #FACC15', backgroundColor: '#7F1D2D', color: '#FACC15' }}>
                                     #{item.id}
                                   </span>
                                   <span className="text-[10px] font-semibold uppercase tracking-[0.16em]" style={{ color: '#FAFAFA' }}>
                                     {category === 'Kotas' ? 'Kota' : category === 'Extras & Combos' ? 'Extra / Combo' : 'Special'}
                                   </span>
                                 </div>
-                                <h3 className="mt-3 text-base font-semibold leading-snug" style={{ color: '#FAFAFA' }}>
+                                <h3 className="mt-3 text-base font-semibold leading-snug" style={{ color: '#FAFAFA', marginBottom: '8px', lineHeight: 1.4 }}>
                                   {item.name}
                                 </h3>
                               </div>
@@ -286,7 +292,7 @@ export default function PSTakeawaysPage() {
                             </div>
 
                             <div className="mt-4 flex items-center justify-between gap-3">
-                              <p className="text-xs" style={{ color: '#FAFAFA' }}>
+                              <p className="text-xs" style={{ color: '#FAFAFA', marginBottom: '8px', lineHeight: 1.4 }}>
                                 {qty > 0
                                   ? item.price !== null
                                     ? `Line: ${formatZar(item.price * qty)}`
@@ -298,21 +304,21 @@ export default function PSTakeawaysPage() {
                                   type="button"
                                   aria-label={`Decrease ${item.name}`}
                                   onClick={() => setQty(item.id, qty - 1)}
-                                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border disabled:opacity-40"
-                                  style={{ borderColor: '#FACC15', backgroundColor: '#0A0A0C', color: '#FAFAFA' }}
+                                  className="inline-flex items-center justify-center border disabled:opacity-40"
+                                  style={{ width: '48px', height: '48px', fontSize: '22px', borderRadius: '12px', borderColor: '#FACC15', backgroundColor: '#0A0A0C', color: '#FAFAFA' }}
                                   disabled={qty === 0}
                                 >
                                   −
                                 </button>
-                                <span className="min-w-[1.5rem] text-center text-sm font-semibold tabular-nums" style={{ color: '#FACC15' }}>
+                                <span style={{ minWidth: '36px', textAlign: 'center', display: 'inline-block', fontSize: '20px', color: '#FACC15' }}>
                                   {qty}
                                 </span>
                                 <button
                                   type="button"
                                   aria-label={`Increase ${item.name}`}
                                   onClick={() => setQty(item.id, qty + 1)}
-                                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border"
-                                  style={{ borderColor: '#FACC15', backgroundColor: '#FF6B00', color: '#0A0A0C' }}
+                                  className="inline-flex items-center justify-center border"
+                                  style={{ width: '48px', height: '48px', fontSize: '22px', borderRadius: '12px', borderColor: '#FACC15', backgroundColor: '#FF6B00', color: '#0A0A0C' }}
                                 >
                                   +
                                 </button>
@@ -338,24 +344,25 @@ export default function PSTakeawaysPage() {
           {/* Order panel */}
           <aside className="rounded-2xl border p-5 shadow-xl shadow-black/20 backdrop-blur lg:sticky lg:top-24" style={{ borderColor: '#FACC15', backgroundColor: '#14532D' }}>
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em]" style={{ color: '#FACC15' }}>Your order</p>
-            <h2 className="mt-2 font-display text-2xl font-bold" style={{ color: '#FAFAFA' }}>Order on WhatsApp</h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#FAFAFA]/75">
+            <h2 className="mt-2 font-display text-2xl font-bold" style={{ color: '#FAFAFA', marginBottom: '12px', lineHeight: 1.4 }}>Order on WhatsApp</h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#FAFAFA]/75" style={{ marginBottom: '12px', lineHeight: 1.4 }}>
               Choose who to message, build your order, then send it in one tap.
             </p>
 
             <div className="mt-6">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#FAFAFA]/75">Send order to</p>
-              <div className="mt-3 grid grid-cols-2 gap-2">
+              <div className="mt-3 grid grid-cols-1 gap-2">
                 {RECIPIENTS.map((r, idx) => (
                   <button
                     key={r.name}
                     type="button"
                     onClick={() => setRecipientIndex(idx)}
-                    className={`rounded-xl border px-3 py-3 text-sm font-semibold transition ${
+                    className={`border font-semibold transition ${
                       recipientIndex === idx
                         ? 'border-[#FACC15] bg-[#FF6B00] text-[#0A0A0C]'
                         : 'border-[#FACC15]/35 bg-[#0a0a0a]/80 text-[#FAFAFA] hover:border-[#FACC15]/40'
                     }`}
+                    style={{ display: 'block', width: '100%', padding: '16px', borderRadius: '14px', fontSize: '18px', fontWeight: 700, textAlign: 'center', marginTop: '12px', borderColor: '#FACC15' }}
                   >
                     {r.name}
                   </button>
@@ -418,13 +425,13 @@ export default function PSTakeawaysPage() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6B00] px-5 py-3.5 text-sm font-semibold text-[#0A0A0C] transition hover:bg-[#ff7a3a] focus:outline-none focus:ring-2 focus:ring-[#FACC15]/50"
-              style={{ backgroundColor: '#FF6B00', color: '#0A0A0C', borderColor: '#FACC15' }}
+              className="transition hover:bg-[#ff7a3a] focus:outline-none focus:ring-2 focus:ring-[#FACC15]/50"
+              style={{ display: 'block', width: '100%', padding: '16px', borderRadius: '14px', fontSize: '18px', fontWeight: 700, textAlign: 'center', marginTop: '12px', backgroundColor: '#FF6B00', color: '#0A0A0C', border: '1px solid #FACC15' }}
             >
               Order via WhatsApp ({recipient.name})
             </a>
 
-            <p className="mt-3 text-center text-[11px] leading-relaxed text-[#FAFAFA]/75">
+            <p className="mt-3 text-center text-[11px] leading-relaxed text-[#FAFAFA]/75" style={{ marginBottom: '12px', lineHeight: 1.4 }}>
               You’ll review the message in WhatsApp before sending.
             </p>
 
@@ -442,7 +449,7 @@ export default function PSTakeawaysPage() {
       </section>
 
       {/* Mobile sticky order bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#FACC15]/40 bg-[#0A0A0C]/95 p-3 backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 bg-[#0A0A0C]/95 backdrop-blur lg:hidden" style={{ padding: '16px', borderTop: '2px solid #FACC15' }}>
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-1">
           <div className="min-w-0 flex-1">
             <p className="text-[11px] uppercase tracking-[0.14em] text-[#FAFAFA]/75">Subtotal</p>
@@ -455,8 +462,8 @@ export default function PSTakeawaysPage() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#FF6B00] px-4 py-3 text-sm font-semibold text-[#0A0A0C] transition hover:bg-[#ff7a3a]"
-            style={{ backgroundColor: '#FF6B00', color: '#0A0A0C', borderColor: '#FACC15' }}
+            className="transition hover:bg-[#ff7a3a]"
+            style={{ display: 'block', width: '100%', padding: '16px', borderRadius: '14px', fontSize: '18px', fontWeight: 700, textAlign: 'center', marginTop: '12px', backgroundColor: '#FF6B00', color: '#0A0A0C', border: '1px solid #FACC15', maxWidth: '260px' }}
           >
             WhatsApp {recipient.name}
           </a>
