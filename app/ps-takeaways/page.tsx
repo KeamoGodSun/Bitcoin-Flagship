@@ -152,10 +152,10 @@ export default function PSTakeawaysPage() {
 
   return (
     <div
-      className="bg-[#050505] text-[#FFF3E0]"
+      className="bg-[#0A0A0C] text-[#FAFAFA]"
       style={{
-        backgroundColor: '#050505',
-        color: '#FFF3E0',
+        backgroundColor: '#0A0A0C',
+        color: '#FAFAFA',
         ['--background' as string]: '0 0% 2%',
         ['--foreground' as string]: '36 100% 94%',
         ['--border' as string]: '45 100% 50%',
@@ -165,29 +165,32 @@ export default function PSTakeawaysPage() {
       }}
     >
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-[#FFC400]/35" style={{ borderColor: '#FFC400' }}>
+      <section className="relative overflow-hidden border-b border-[#FACC15]/35" style={{ borderColor: '#FACC15' }}>
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(224,180,74,0.18),_transparent_55%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,_rgba(0,0,0,0.2),_transparent_35%,_rgba(0,0,0,0.55))]" />
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#F26522]">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#FACC15]">
+            <span className="inline-block align-middle mr-2 h-2 w-2 rounded-full" style={{ backgroundColor: '#EC4899' }} aria-hidden="true"></span>
             Randfontein · West Rand
           </p>
-          <h1 className="mt-5 font-display text-4xl font-bold tracking-tight text-[#FFF3E0] sm:text-5xl lg:text-6xl" style={{ color: '#FFF3E0' }}>
-            P.S. <span className="text-[#F26522]">Takeaways</span>
+          <h1 className="mt-5 font-display text-4xl font-bold tracking-tight text-[#FAFAFA] sm:text-5xl lg:text-6xl" style={{ color: '#FAFAFA' }}>
+            P.S. <span className="text-[#FF6B00]">Takeaways</span>
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#FFF3E0]/75 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#FAFAFA]/75 sm:text-lg">
             Fresh kotas, extras, and specials made to order. Build your order below and send it straight to us on WhatsApp.
           </p>
-          <p className="mt-3 text-base font-bold uppercase tracking-[0.14em] sm:text-xl" style={{ color: '#F26522' }}>
-            Pay via B.A.S.E. Get 250MB FREE Wi-Fi.
-          </p>
-          <p className="mt-2 text-xs text-[#FFF3E0]/75 sm:text-sm">
-            Sats from any wallet • Voucher • PayShap
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3 text-xs uppercase tracking-[0.18em] text-[#FFF3E0]/75">
-            <span className="rounded-full border border-[#FFC400]/30 bg-[#F26522]/5 px-4 py-2 text-[#F26522]">Made to order</span>
-            <span className="rounded-full border border-[#FFC400]/35 bg-[#0d0d0d]/80 px-4 py-2">Order via WhatsApp</span>
-            <span className="rounded-full border border-[#FFC400]/35 bg-[#0d0d0d]/80 px-4 py-2">Local favourite</span>
+          <div className="mt-4 inline-block rounded-xl border px-4 py-3" style={{ borderColor: '#FACC15', backgroundColor: '#14532D' }}>
+            <p className="text-base font-bold uppercase tracking-[0.14em] sm:text-xl" style={{ color: '#FACC15' }}>
+              Pay via B.A.S.E. Get 250MB FREE Wi-Fi.
+            </p>
+            <p className="mt-2 text-xs sm:text-sm" style={{ color: '#FAFAFA' }}>
+              Sats from any wallet • Voucher • PayShap
+            </p>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3 text-xs uppercase tracking-[0.18em] text-[#FAFAFA]/75">
+            <span className="rounded-full border border-[#FACC15]/30 bg-[#FF6B00]/5 px-4 py-2 text-[#FF6B00]">Made to order</span>
+            <span className="rounded-full border border-[#FACC15]/35 bg-[#0d0d0d]/80 px-4 py-2">Order via WhatsApp</span>
+            <span className="rounded-full border border-[#FACC15]/35 bg-[#0d0d0d]/80 px-4 py-2">Local favourite</span>
           </div>
         </div>
       </section>
@@ -196,9 +199,9 @@ export default function PSTakeawaysPage() {
         <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
           {/* Menu */}
           <div>
-            <div className="flex flex-col gap-4 rounded-2xl border border-[#FFC400]/35 bg-[#0d0d0d]/80 p-4 backdrop-blur sm:flex-row sm:items-end sm:justify-between" style={{ borderColor: '#FFC400' }}>
+            <div className="flex flex-col gap-4 rounded-2xl border border-[#FACC15]/35 bg-[#0d0d0d]/80 p-4 backdrop-blur sm:flex-row sm:items-end sm:justify-between" style={{ borderColor: '#FACC15' }}>
               <div className="w-full sm:max-w-sm">
-                <label htmlFor="menu-search" className="block text-xs font-semibold uppercase tracking-[0.18em] text-[#FFF3E0]/75">
+                <label htmlFor="menu-search" className="block text-xs font-semibold uppercase tracking-[0.18em] text-[#FAFAFA]/75">
                   Search menu
                 </label>
                 <input
@@ -207,7 +210,7 @@ export default function PSTakeawaysPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search by name or number..."
-                  className="mt-2 w-full rounded-xl border border-[#FFC400]/35 bg-[#050505] px-4 py-3 text-sm text-[#FFF3E0] placeholder:text-[#FFF3E0]/70 outline-none transition focus:border-[#FFC400]/60 focus:ring-1 focus:ring-[#FFC400]/40"
+                  className="mt-2 w-full rounded-xl border border-[#FACC15]/35 bg-[#0A0A0C] px-4 py-3 text-sm text-[#FAFAFA] placeholder:text-[#FAFAFA]/70 outline-none transition focus:border-[#FACC15]/60 focus:ring-1 focus:ring-[#FACC15]/40"
                 />
               </div>
               <div className="flex flex-wrap gap-2">
@@ -218,8 +221,8 @@ export default function PSTakeawaysPage() {
                     onClick={() => setActiveCategory(cat)}
                     className={`rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition ${
                       activeCategory === cat
-                        ? 'border-[#FFC400] bg-[#F26522]/10 text-[#F26522]'
-                        : 'border-[#FFC400]/35 bg-[#0a0a0a]/80 text-[#FFF3E0]/75 hover:border-[#FFC400]/40 hover:text-[#FFF3E0]'
+                        ? 'border-[#FACC15] bg-[#FF6B00]/10 text-[#FF6B00]'
+                        : 'border-[#FACC15]/35 bg-[#0a0a0a]/80 text-[#FAFAFA]/75 hover:border-[#FACC15]/40 hover:text-[#FAFAFA]'
                     }`}
                   >
                     {cat}
@@ -229,19 +232,20 @@ export default function PSTakeawaysPage() {
             </div>
 
             <div className="mt-8 space-y-10">
-              {CATEGORIES.map((category) => {
+              {CATEGORIES.map((category, categoryIndex) => {
                 const items = filteredItems.filter((item) => item.category === category);
                 if (items.length === 0) return null;
+                const headingBg = categoryIndex % 2 === 0 ? '#7F1D2D' : '#5C0A14';
                 return (
                   <div key={category}>
-                    <div className="mb-4 flex items-end justify-between gap-4 border-b border-[#FFC400]/35 pb-3">
+                    <div className="mb-4 flex items-end justify-between gap-4 rounded-xl border px-4 py-3" style={{ backgroundColor: headingBg, borderColor: '#FACC15' }}>
                       <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F26522]">Menu</p>
-                        <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#FFF3E0] sm:text-3xl" style={{ color: '#F26522' }}>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.22em]" style={{ color: '#FACC15' }}>Menu</p>
+                        <h2 className="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl" style={{ color: '#FAFAFA' }}>
                           {category}
                         </h2>
                       </div>
-                      <span className="text-xs text-[#FFF3E0]/75">{items.length} items</span>
+                      <span className="text-xs font-semibold" style={{ color: '#FACC15' }}>{items.length} items</span>
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2">
                       {items.map((item) => {
@@ -249,31 +253,32 @@ export default function PSTakeawaysPage() {
                         return (
                           <div
                             key={item.id}
-                            className={`group rounded-2xl border p-4 transition-all ${
-                              qty > 0
-                                ? 'border-[#FFC400]/50 bg-[#F26522]/[0.06] shadow-lg shadow-[#F26522]/10'
-                                : 'border-[#FFC400]/35 bg-[#0d0d0d]/80 hover:border-[#FFC400]/30'
-                            }`}
+                            className="group rounded-2xl border p-4 transition-all"
+                            style={{
+                              borderColor: qty > 0 ? '#FACC15' : '#14532D',
+                              backgroundColor: qty > 0 ? '#14532D' : '#065F46',
+                              boxShadow: qty > 0 ? '0 10px 24px rgba(0,0,0,0.25)' : undefined,
+                            }}
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div className="min-w-0">
                                 <div className="flex items-center gap-2">
-                                  <span className="inline-flex h-7 min-w-[1.75rem] items-center justify-center rounded-md border border-[#FFC400]/30 bg-[#F26522]/10 px-1.5 text-[11px] font-bold text-[#F26522]">
+                                  <span className="inline-flex h-7 min-w-[1.75rem] items-center justify-center rounded-md border px-1.5 text-[11px] font-bold" style={{ borderColor: '#FACC15', backgroundColor: '#7F1D2D', color: '#FACC15' }}>
                                     #{item.id}
                                   </span>
-                                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#FFF3E0]/75">
+                                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em]" style={{ color: '#FAFAFA' }}>
                                     {category === 'Kotas' ? 'Kota' : category === 'Extras & Combos' ? 'Extra / Combo' : 'Special'}
                                   </span>
                                 </div>
-                                <h3 className="mt-3 text-base font-semibold leading-snug text-[#FFF3E0]">
+                                <h3 className="mt-3 text-base font-semibold leading-snug" style={{ color: '#FAFAFA' }}>
                                   {item.name}
                                 </h3>
                               </div>
                               <div className="shrink-0 text-right">
                                 {item.price !== null ? (
-                                  <p className="text-lg font-bold text-[#F26522]">{formatZar(item.price)}</p>
+                                  <p className="text-lg font-bold" style={{ color: '#FACC15' }}>{formatZar(item.price)}</p>
                                 ) : (
-                                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#F26522]/90">
+                                  <p className="text-xs font-semibold uppercase tracking-[0.08em]" style={{ color: '#FACC15' }}>
                                     Enquire / Market Price
                                   </p>
                                 )}
@@ -281,7 +286,7 @@ export default function PSTakeawaysPage() {
                             </div>
 
                             <div className="mt-4 flex items-center justify-between gap-3">
-                              <p className="text-xs text-[#FFF3E0]/75">
+                              <p className="text-xs" style={{ color: '#FAFAFA' }}>
                                 {qty > 0
                                   ? item.price !== null
                                     ? `Line: ${formatZar(item.price * qty)}`
@@ -293,19 +298,21 @@ export default function PSTakeawaysPage() {
                                   type="button"
                                   aria-label={`Decrease ${item.name}`}
                                   onClick={() => setQty(item.id, qty - 1)}
-                                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#FFC400]/35 bg-[#050505] text-[#FFF3E0] transition hover:border-[#FFC400]/50 hover:text-[#F26522] disabled:opacity-40"
+                                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border disabled:opacity-40"
+                                  style={{ borderColor: '#FACC15', backgroundColor: '#0A0A0C', color: '#FAFAFA' }}
                                   disabled={qty === 0}
                                 >
                                   −
                                 </button>
-                                <span className="min-w-[1.5rem] text-center text-sm font-semibold tabular-nums text-[#FFF3E0]">
+                                <span className="min-w-[1.5rem] text-center text-sm font-semibold tabular-nums" style={{ color: '#FACC15' }}>
                                   {qty}
                                 </span>
                                 <button
                                   type="button"
                                   aria-label={`Increase ${item.name}`}
                                   onClick={() => setQty(item.id, qty + 1)}
-                                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#FFC400]/40 bg-[#F26522]/10 text-[#F26522] transition hover:bg-[#F26522] hover:text-[#050505]"
+                                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border"
+                                  style={{ borderColor: '#FACC15', backgroundColor: '#FF6B00', color: '#0A0A0C' }}
                                 >
                                   +
                                 </button>
@@ -320,24 +327,24 @@ export default function PSTakeawaysPage() {
               })}
 
               {filteredItems.length === 0 && (
-                <div className="rounded-2xl border border-dashed border-[#FFC400]/35 bg-[#0d0d0d]/70 p-10 text-center">
-                  <p className="text-lg font-semibold text-[#FFF3E0]">No menu items found</p>
-                  <p className="mt-2 text-sm text-[#FFF3E0]/75">Try a different search or category filter.</p>
+                <div className="rounded-2xl border border-dashed border-[#FACC15]/35 bg-[#0d0d0d]/70 p-10 text-center">
+                  <p className="text-lg font-semibold text-[#FAFAFA]">No menu items found</p>
+                  <p className="mt-2 text-sm text-[#FAFAFA]/75">Try a different search or category filter.</p>
                 </div>
               )}
             </div>
           </div>
 
           {/* Order panel */}
-          <aside className="rounded-2xl border border-[#FFC400]/35 bg-[#0d0d0d]/90 p-5 shadow-xl shadow-black/20 backdrop-blur lg:sticky lg:top-24" style={{ borderColor: '#FFC400' }}>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F26522]">Your order</p>
-            <h2 className="mt-2 font-display text-2xl font-bold text-[#FFF3E0]" style={{ color: '#F26522' }}>Order on WhatsApp</h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#FFF3E0]/75">
+          <aside className="rounded-2xl border p-5 shadow-xl shadow-black/20 backdrop-blur lg:sticky lg:top-24" style={{ borderColor: '#FACC15', backgroundColor: '#14532D' }}>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em]" style={{ color: '#FACC15' }}>Your order</p>
+            <h2 className="mt-2 font-display text-2xl font-bold" style={{ color: '#FAFAFA' }}>Order on WhatsApp</h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#FAFAFA]/75">
               Choose who to message, build your order, then send it in one tap.
             </p>
 
             <div className="mt-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#FFF3E0]/75">Send order to</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#FAFAFA]/75">Send order to</p>
               <div className="mt-3 grid grid-cols-2 gap-2">
                 {RECIPIENTS.map((r, idx) => (
                   <button
@@ -346,30 +353,30 @@ export default function PSTakeawaysPage() {
                     onClick={() => setRecipientIndex(idx)}
                     className={`rounded-xl border px-3 py-3 text-sm font-semibold transition ${
                       recipientIndex === idx
-                        ? 'border-[#FFC400] bg-[#F26522] text-[#050505]'
-                        : 'border-[#FFC400]/35 bg-[#0a0a0a]/80 text-[#FFF3E0] hover:border-[#FFC400]/40'
+                        ? 'border-[#FACC15] bg-[#FF6B00] text-[#0A0A0C]'
+                        : 'border-[#FACC15]/35 bg-[#0a0a0a]/80 text-[#FAFAFA] hover:border-[#FACC15]/40'
                     }`}
                   >
                     {r.name}
                   </button>
                 ))}
               </div>
-              <p className="mt-2 text-xs text-[#FFF3E0]/75">
-                Selected: <span className="font-medium text-[#FFF3E0]">{recipient.name}</span>
+              <p className="mt-2 text-xs text-[#FAFAFA]/75">
+                Selected: <span className="font-medium text-[#FAFAFA]">{recipient.name}</span>
               </p>
             </div>
 
-            <div className="mt-6 border-t border-[#FFC400]/35 pt-5">
+            <div className="mt-6 border-t border-[#FACC15]/35 pt-5">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#FFF3E0]/75">Items</p>
-                <span className="text-xs text-[#FFF3E0]/75">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#FAFAFA]/75">Items</p>
+                <span className="text-xs text-[#FAFAFA]/75">
                   {selectedItems.reduce((n, i) => n + (quantities[i.id] || 0), 0)} selected
                 </span>
               </div>
 
               {selectedItems.length === 0 ? (
-                <p className="mt-4 rounded-xl border border-dashed border-[#FFC400]/35 bg-[#0a0a0a]/70 px-4 py-5 text-sm text-[#FFF3E0]/75">
-                  No items selected yet. Use the <span className="text-[#F26522]">+</span> buttons to add items.
+                <p className="mt-4 rounded-xl border border-dashed border-[#FACC15]/35 bg-[#0a0a0a]/70 px-4 py-5 text-sm text-[#FAFAFA]/75">
+                  No items selected yet. Use the <span className="text-[#FF6B00]">+</span> buttons to add items.
                 </p>
               ) : (
                 <ul className="mt-4 space-y-3">
@@ -378,15 +385,15 @@ export default function PSTakeawaysPage() {
                     return (
                       <li key={item.id} className="flex items-start justify-between gap-3 text-sm">
                         <div className="min-w-0">
-                          <p className="font-medium text-[#FFF3E0]">
-                            <span className="text-[#F26522]">#{item.id}</span> {item.name}
+                          <p className="font-medium text-[#FAFAFA]">
+                            <span className="text-[#FF6B00]">#{item.id}</span> {item.name}
                           </p>
-                          <p className="text-xs text-[#FFF3E0]/75">
+                          <p className="text-xs text-[#FAFAFA]/75">
                             {qty} x {item.price !== null ? formatZar(item.price) : 'Enquire / Market Price'}
                           </p>
                         </div>
-                        <div className="shrink-0 text-right font-medium text-[#FFF3E0]">
-                          {item.price !== null ? formatZar(item.price * qty) : <span className="text-xs text-[#FFF3E0]/75">Enquire</span>}
+                        <div className="shrink-0 text-right font-medium text-[#FAFAFA]">
+                          {item.price !== null ? formatZar(item.price * qty) : <span className="text-xs text-[#FAFAFA]/75">Enquire</span>}
                         </div>
                       </li>
                     );
@@ -395,13 +402,13 @@ export default function PSTakeawaysPage() {
               )}
             </div>
 
-            <div className="mt-5 space-y-2 border-t border-[#FFC400]/35 pt-5">
+            <div className="mt-5 space-y-2 border-t border-[#FACC15]/35 pt-5">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-[#FFF3E0]/75">Subtotal (priced items)</span>
-                <span className="font-semibold text-[#FFF3E0]">{formatZar(subtotal)}</span>
+                <span className="text-[#FAFAFA]/75">Subtotal (priced items)</span>
+                <span className="font-semibold text-[#FAFAFA]">{formatZar(subtotal)}</span>
               </div>
               {selectedItems.some((i) => i.price === null) && (
-                <p className="text-xs text-[#F26522]/90">
+                <p className="text-xs text-[#FF6B00]/90">
                   * Some selected items are “Enquire / Market Price” and are not included in the subtotal.
                 </p>
               )}
@@ -411,13 +418,13 @@ export default function PSTakeawaysPage() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F26522] px-5 py-3.5 text-sm font-semibold text-[#050505] transition hover:bg-[#ff7a3a] focus:outline-none focus:ring-2 focus:ring-[#FFC400]/50"
-              style={{ backgroundColor: '#F26522', color: '#050505', borderColor: '#FFC400' }}
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6B00] px-5 py-3.5 text-sm font-semibold text-[#0A0A0C] transition hover:bg-[#ff7a3a] focus:outline-none focus:ring-2 focus:ring-[#FACC15]/50"
+              style={{ backgroundColor: '#FF6B00', color: '#0A0A0C', borderColor: '#FACC15' }}
             >
               Order via WhatsApp ({recipient.name})
             </a>
 
-            <p className="mt-3 text-center text-[11px] leading-relaxed text-[#FFF3E0]/75">
+            <p className="mt-3 text-center text-[11px] leading-relaxed text-[#FAFAFA]/75">
               You’ll review the message in WhatsApp before sending.
             </p>
 
@@ -425,7 +432,7 @@ export default function PSTakeawaysPage() {
               <button
                 type="button"
                 onClick={() => setQuantities({})}
-                className="mt-4 w-full rounded-xl border border-[#FFC400]/35 bg-transparent px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#FFF3E0]/75 transition hover:border-[#FFC400]/40 hover:text-[#FFF3E0]"
+                className="mt-4 w-full rounded-xl border border-[#FACC15]/35 bg-transparent px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#FAFAFA]/75 transition hover:border-[#FACC15]/40 hover:text-[#FAFAFA]"
               >
                 Clear order
               </button>
@@ -435,21 +442,21 @@ export default function PSTakeawaysPage() {
       </section>
 
       {/* Mobile sticky order bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#FFC400]/40 bg-[#050505]/95 p-3 backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#FACC15]/40 bg-[#0A0A0C]/95 p-3 backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-1">
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] uppercase tracking-[0.14em] text-[#FFF3E0]/75">Subtotal</p>
-            <p className="truncate text-sm font-semibold text-[#FFF3E0]">
+            <p className="text-[11px] uppercase tracking-[0.14em] text-[#FAFAFA]/75">Subtotal</p>
+            <p className="truncate text-sm font-semibold text-[#FAFAFA]">
               {formatZar(subtotal)}
-              {selectedItems.some((i) => i.price === null) ? <span className="text-[#F26522]"> + enquire</span> : null}
+              {selectedItems.some((i) => i.price === null) ? <span className="text-[#FF6B00]"> + enquire</span> : null}
             </p>
           </div>
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#F26522] px-4 py-3 text-sm font-semibold text-[#050505] transition hover:bg-[#ff7a3a]"
-            style={{ backgroundColor: '#F26522', color: '#050505', borderColor: '#FFC400' }}
+            className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#FF6B00] px-4 py-3 text-sm font-semibold text-[#0A0A0C] transition hover:bg-[#ff7a3a]"
+            style={{ backgroundColor: '#FF6B00', color: '#0A0A0C', borderColor: '#FACC15' }}
           >
             WhatsApp {recipient.name}
           </a>
