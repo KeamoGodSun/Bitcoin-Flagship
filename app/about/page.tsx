@@ -26,19 +26,24 @@ const values = [
 
 const timeline = [
   {
-    year: '2024',
-    title: 'The Idea',
-    description: 'A small group of Bitcoiners started meeting at a local coffee shop, frustrated by the lack of grassroots Bitcoin activity in the city.',
+    year: '2023',
+    title: 'Rabbit hole. September 2023, educator cohorts begin.',
+    description: '',
   },
   {
     year: '2025',
-    title: 'First Meetups',
-    description: 'Monthly meetups grew from 10 people to over 80. We launched our first educational workshop and painted our first mural.',
+    title: 'Bitcoin Flagship build, Mohlakeng and Randfontein.',
+    description: '',
   },
   {
     year: '2026',
-    title: 'Going Regional',
-    description: 'Bitcoin Flagship expanded to 12 cities, launched billboard campaigns, and built a coordinated social media presence.',
+    title: 'PS Takeaways WhatsApp ordering pilot live.',
+    description: '',
+  },
+  {
+    year: '2027',
+    title: 'Public impact report, 31 March 2027.',
+    description: '',
   },
 ];
 
@@ -74,13 +79,13 @@ export default function AboutPage() {
           <h2 className="text-2xl font-bold">Our Story</h2>
           <div className="mt-4 space-y-4 text-muted-foreground leading-relaxed">
             <p>
-              Bitcoin Flagship started in 2024 as a handful of Bitcoiners meeting at a coffee shop, frustrated that their city had no visible Bitcoin community. They decided to change that.
+              Ofentse Keamogetswe jumped down the rabbit hole in September 2023.
             </p>
             <p>
-              What began as a monthly meetup quickly grew into something bigger. People showed up with questions, with ideas, and with energy. Within a year, we were running educational workshops, painting murals, and launching social media campaigns that reached thousands.
+              My First Bitcoin educator training, Bitcoin Diploma and Bitcoin for Juniors cohorts in Mohlakeng and Randfontein, West Rand.
             </p>
             <p>
-              Today, Bitcoin Flagship operates in 12 cities and is entirely volunteer-run. We are not a company, we are not funded by venture capital, and we do not sell anything. We are a community of people who believe Bitcoin matters and want to help others understand why.
+              Bitcoin Flagship grew from those cohorts: learning where people live, trade, and gather, not only in a classroom.
             </p>
           </div>
         </div>
