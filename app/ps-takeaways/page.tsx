@@ -168,7 +168,7 @@ export default function PSTakeawaysPage() {
       <section className="relative overflow-hidden border-b border-[#FACC15]/35" style={{ borderColor: '#FACC15' }}>
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(224,180,74,0.18),_transparent_55%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,_rgba(0,0,0,0.2),_transparent_35%,_rgba(0,0,0,0.55))]" />
-        <div className="relative mx-auto" style={{ maxWidth: '720px', margin: '0 auto', padding: '20px 16px 24px' }}>
+        <div className="relative mx-auto max-w-6xl px-4 pt-5 pb-6">
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#FACC15]">
             <span className="inline-block align-middle mr-2 h-2 w-2 rounded-full" style={{ backgroundColor: '#EC4899' }} aria-hidden="true"></span>
             Randfontein · West Rand
@@ -195,8 +195,8 @@ export default function PSTakeawaysPage() {
         </div>
       </section>
 
-      <section className="mx-auto" style={{ maxWidth: '720px', margin: '0 auto', padding: '20px 16px 120px' }}>
-        <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
+      <section className="mx-auto max-w-6xl px-4 pt-5 pb-[120px]">
+        <div className="grid gap-8 items-start lg:grid-cols-[1fr_380px]">
           {/* Menu */}
           <div>
             <div className="flex flex-col gap-4 rounded-2xl border bg-[#0d0d0d]/80 backdrop-blur sm:flex-row sm:items-end sm:justify-between" style={{ borderColor: '#FACC15', border: '1px solid #FACC15', padding: '18px', marginBottom: '16px', borderRadius: '16px' }}>
@@ -249,7 +249,7 @@ export default function PSTakeawaysPage() {
                       </div>
                       <span className="text-xs font-semibold" style={{ color: '#FACC15' }}>{items.length} items</span>
                     </div>
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                       {items.map((item) => {
                         const qty = quantities[item.id] || 0;
                         return (
@@ -266,21 +266,16 @@ export default function PSTakeawaysPage() {
                               borderRadius: '16px',
                             }}
                           >
-                            <div className="flex items-start justify-between gap-3">
-                              <div className="min-w-0">
-                                <div className="flex items-center gap-2">
-                                  <span className="text-[11px] font-bold" style={{ display: 'inline-block', padding: '4px 10px', borderRadius: '999px', marginRight: '8px', border: '1px solid #FACC15', backgroundColor: '#7F1D2D', color: '#FACC15' }}>
-                                    #{item.id}
-                                  </span>
-                                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em]" style={{ color: '#FAFAFA' }}>
-                                    {category === 'Kotas' ? 'Kota' : category === 'Extras & Combos' ? 'Extra / Combo' : 'Special'}
-                                  </span>
-                                </div>
-                                <h3 className="mt-3 text-base font-semibold leading-snug" style={{ color: '#FAFAFA', marginBottom: '8px', lineHeight: 1.4 }}>
-                                  {item.name}
-                                </h3>
+                            <div className="flex items-center gap-3 flex-wrap">
+                              <div className="flex items-center gap-2">
+                                <span className="text-[11px] font-bold" style={{ display: 'inline-block', padding: '4px 10px', borderRadius: '999px', marginRight: '8px', border: '1px solid #FACC15', backgroundColor: '#7F1D2D', color: '#FACC15' }}>
+                                  #{item.id}
+                                </span>
+                                <span className="text-[10px] font-semibold uppercase tracking-[0.16em]" style={{ color: '#FAFAFA' }}>
+                                  {category === 'Kotas' ? 'Kota' : category === 'Extras & Combos' ? 'Extra / Combo' : 'Special'}
+                                </span>
                               </div>
-                              <div className="shrink-0 text-right">
+                              <div className="ml-auto shrink-0 whitespace-nowrap text-right">
                                 {item.price !== null ? (
                                   <p className="text-lg font-bold" style={{ color: '#FACC15' }}>{formatZar(item.price)}</p>
                                 ) : (
@@ -291,33 +286,37 @@ export default function PSTakeawaysPage() {
                               </div>
                             </div>
 
+                            <h3 className="mt-3 text-xl font-semibold leading-snug" style={{ color: '#FAFAFA', marginBottom: '8px', lineHeight: 1.4 }}>
+                              {item.name}
+                            </h3>
+
                             <div className="mt-4 flex items-center justify-between gap-3">
-                              <p className="text-xs" style={{ color: '#FAFAFA', marginBottom: '8px', lineHeight: 1.4 }}>
+                              <p className="text-xs whitespace-nowrap" style={{ color: '#FAFAFA', marginBottom: '8px', lineHeight: 1.4 }}>
                                 {qty > 0
                                   ? item.price !== null
                                     ? `Line: ${formatZar(item.price * qty)}`
                                     : 'Added (price on enquiry)'
                                   : 'Add to order'}
                               </p>
-                              <div className="flex items-center gap-2">
+                              <div className="flex shrink-0 items-center gap-2">
                                 <button
                                   type="button"
                                   aria-label={`Decrease ${item.name}`}
                                   onClick={() => setQty(item.id, qty - 1)}
-                                  className="inline-flex items-center justify-center border disabled:opacity-40"
+                                  className="inline-flex w-12 h-12 shrink-0 items-center justify-center border disabled:opacity-40"
                                   style={{ width: '48px', height: '48px', fontSize: '22px', borderRadius: '12px', borderColor: '#FACC15', backgroundColor: '#0A0A0C', color: '#FAFAFA' }}
                                   disabled={qty === 0}
                                 >
                                   −
                                 </button>
-                                <span style={{ minWidth: '36px', textAlign: 'center', display: 'inline-block', fontSize: '20px', color: '#FACC15' }}>
+                                <span className="shrink-0" style={{ minWidth: '36px', textAlign: 'center', display: 'inline-block', fontSize: '20px', color: '#FACC15' }}>
                                   {qty}
                                 </span>
                                 <button
                                   type="button"
                                   aria-label={`Increase ${item.name}`}
                                   onClick={() => setQty(item.id, qty + 1)}
-                                  className="inline-flex items-center justify-center border"
+                                  className="inline-flex w-12 h-12 shrink-0 items-center justify-center border"
                                   style={{ width: '48px', height: '48px', fontSize: '22px', borderRadius: '12px', borderColor: '#FACC15', backgroundColor: '#FF6B00', color: '#0A0A0C' }}
                                 >
                                   +
