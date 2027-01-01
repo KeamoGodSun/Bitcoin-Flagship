@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { X, Zap } from 'lucide-react';
+import { Instagram, X, Zap } from 'lucide-react';
 import { useWallet } from '@/components/wallet-provider';
 import { StoryDrawer } from '@/components/story-drawer';
 import { LnbitsModal } from '@/components/lnbits-modal';
@@ -201,13 +201,50 @@ export function FlagshipNav() {
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em]" style={{ color: '#FF6B00' }}>
                   Contact
                 </p>
-                <a
-                  href="mailto:hello@bitcoinflagship.com"
-                  className="mt-3 inline-flex rounded-xl border px-4 py-3 text-sm font-medium text-[#FAFAFA] transition hover:bg-white/5"
-                  style={{ borderColor: 'rgba(250,204,21,0.25)' }}
-                >
-                  hello@bitcoinflagship.com
-                </a>
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <div className="flex items-center gap-2">
+                    <a
+                      href="https://instagram.com/bitcoinflagship"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Instagram"
+                      title="Instagram"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border transition hover:bg-white/5"
+                      style={{ borderColor: 'rgba(250,204,21,0.35)', color: '#FACC15' }}
+                    >
+                      <Instagram className="h-5 w-5" />
+                    </a>
+                    <a
+                      href="https://x.com/bitcoinflagship"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="X"
+                      title="X"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border transition hover:bg-white/5"
+                      style={{ borderColor: 'rgba(250,204,21,0.35)', color: '#FACC15' }}
+                    >
+                      <X className="h-5 w-5" />
+                    </a>
+                    <a
+                      href="https://njump.me/npub1m6mumgwmzxsajvm0q5ey77ujnzgtf46vkrkspdadr9ky04p3xa9q57fkzu"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Nostr"
+                      title="Nostr"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border text-sm font-bold transition hover:bg-white/5"
+                      style={{ borderColor: 'rgba(250,204,21,0.35)', color: '#FACC15' }}
+                    >
+                      N
+                    </a>
+                  </div>
+                  <a
+                    href="mailto:hello@bitcoinflagship.com"
+                    className="inline-flex rounded-xl border px-4 py-3 text-sm font-medium text-[#FAFAFA] transition hover:bg-white/5"
+                    style={{ borderColor: 'rgba(250,204,21,0.25)' }}
+                  >
+                    hello@bitcoinflagship.com
+                  </a>
+                </div>
               </div>
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em]" style={{ color: '#FF6B00' }}>
