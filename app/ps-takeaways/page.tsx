@@ -10,8 +10,8 @@ type MenuItem = {
 };
 
 const RECIPIENTS = [
-  { name: 'Chuku', phone: '27XXXXXXXXX' },
-  { name: 'Ntombana', phone: '27XXXXXXXXX' },
+  { name: 'Chuku', phone: '27846683645' },
+  { name: 'Ntombana', phone: '27817989354' },
 ] as const;
 
 const MENU_ITEMS: MenuItem[] = [
