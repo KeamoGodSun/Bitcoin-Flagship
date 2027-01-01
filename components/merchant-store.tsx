@@ -5,9 +5,23 @@ import { Check, Copy, ExternalLink, Search, Store, Zap } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { merchants, sampleMerchants, type Merchant } from '@/lib/data';
+import { sampleMerchants, type Merchant } from '@/lib/data';
 import { siteConfig } from '@/lib/config';
 import { cn } from '@/lib/utils';
+
+const merchants: Merchant[] = [
+  {
+    id: 'ps-takeaways',
+    name: 'PS Takeaways',
+    category: 'Food & drink',
+    area: 'Mohlakeng',
+    payment: 'Lightning',
+    lightning: '',
+    website: '/ps-takeaways',
+    note: 'Order via WhatsApp. Pay via B.A.S.E. and get 250MB FREE Wi-Fi.',
+    standing: 'verified',
+  },
+];
 
 function CopyableAddress({ address }: { address: string }) {
   const [copied, setCopied] = useState(false);
@@ -96,10 +110,16 @@ function StoreGrid({ listing, sample = false }: { listing: Merchant[]; sample?: 
               )
             ) : null}
             {merchant.website ? (
-              <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-                Visit website
+              <a
+                href={merchant.website}
+                {...(merchant.website.startsWith('/')
+                  ? {}
+                  : { target: '_blank', rel: 'noopener noreferrer' })}
+                className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
+              >
+                {merchant.website.startsWith('/') ? 'View menu & order' : 'Visit website'}
                 <ExternalLink className="h-3 w-3" />
-              </span>
+              </a>
             ) : null}
           </div>
         </article>
