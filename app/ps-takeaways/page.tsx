@@ -164,11 +164,28 @@ export default function PSTakeawaysPage() {
         ['--accent' as string]: '24 89% 54%',
       }}
     >
+      <style>{`
+.ps-wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.ps-layout{display:grid;grid-template-columns:1fr;gap:32px;align-items:start}
+.ps-menu{display:grid;grid-template-columns:1fr;gap:16px}
+.ps-card-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ps-price{white-space:nowrap}
+.ps-add-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ps-add-text{white-space:nowrap}
+.ps-qty-btn{flex-shrink:0;width:48px;height:48px}
+@media(min-width:640px){.ps-menu{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){
+ .ps-layout{grid-template-columns:1fr 380px}
+ .ps-order{position:sticky;top:96px}
+ .ps-menu{grid-template-columns:1fr 1fr}
+}
+@media(min-width:1280px){.ps-menu{grid-template-columns:1fr 1fr 1fr}}
+`}</style>
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-[#FACC15]/35" style={{ borderColor: '#FACC15' }}>
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(224,180,74,0.18),_transparent_55%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,_rgba(0,0,0,0.2),_transparent_35%,_rgba(0,0,0,0.55))]" />
-        <div className="relative mx-auto max-w-6xl px-4 pt-5 pb-6">
+        <div className="ps-wrap relative" style={{ paddingTop: '20px', paddingBottom: '24px' }}>
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#FACC15]">
             <span className="inline-block align-middle mr-2 h-2 w-2 rounded-full" style={{ backgroundColor: '#EC4899' }} aria-hidden="true"></span>
             Randfontein · West Rand
@@ -195,8 +212,8 @@ export default function PSTakeawaysPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pt-5 pb-[120px]">
-        <div className="grid gap-8 items-start lg:grid-cols-[1fr_380px]">
+      <section className="ps-wrap" style={{ paddingTop: '20px', paddingBottom: '120px' }}>
+        <div className="ps-layout">
           {/* Menu */}
           <div>
             <div className="flex flex-col gap-4 rounded-2xl border bg-[#0d0d0d]/80 backdrop-blur sm:flex-row sm:items-end sm:justify-between" style={{ borderColor: '#FACC15', border: '1px solid #FACC15', padding: '18px', marginBottom: '16px', borderRadius: '16px' }}>
@@ -249,7 +266,7 @@ export default function PSTakeawaysPage() {
                       </div>
                       <span className="text-xs font-semibold" style={{ color: '#FACC15' }}>{items.length} items</span>
                     </div>
-                    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    <div className="ps-menu">
                       {items.map((item) => {
                         const qty = quantities[item.id] || 0;
                         return (
@@ -266,7 +283,7 @@ export default function PSTakeawaysPage() {
                               borderRadius: '16px',
                             }}
                           >
-                            <div className="flex items-center gap-3 flex-wrap">
+                            <div className="ps-card-top">
                               <div className="flex items-center gap-2">
                                 <span className="text-[11px] font-bold" style={{ display: 'inline-block', padding: '4px 10px', borderRadius: '999px', marginRight: '8px', border: '1px solid #FACC15', backgroundColor: '#7F1D2D', color: '#FACC15' }}>
                                   #{item.id}
@@ -275,7 +292,7 @@ export default function PSTakeawaysPage() {
                                   {category === 'Kotas' ? 'Kota' : category === 'Extras & Combos' ? 'Extra / Combo' : 'Special'}
                                 </span>
                               </div>
-                              <div className="ml-auto shrink-0 whitespace-nowrap text-right">
+                              <div className="ps-price ml-auto shrink-0 text-right">
                                 {item.price !== null ? (
                                   <p className="text-lg font-bold" style={{ color: '#FACC15' }}>{formatZar(item.price)}</p>
                                 ) : (
@@ -290,8 +307,8 @@ export default function PSTakeawaysPage() {
                               {item.name}
                             </h3>
 
-                            <div className="mt-4 flex items-center justify-between gap-3">
-                              <p className="text-xs whitespace-nowrap" style={{ color: '#FAFAFA', marginBottom: '8px', lineHeight: 1.4 }}>
+                            <div className="mt-4 ps-add-row">
+                              <p className="ps-add-text text-xs" style={{ color: '#FAFAFA', marginBottom: '8px', lineHeight: 1.4 }}>
                                 {qty > 0
                                   ? item.price !== null
                                     ? `Line: ${formatZar(item.price * qty)}`
@@ -303,7 +320,7 @@ export default function PSTakeawaysPage() {
                                   type="button"
                                   aria-label={`Decrease ${item.name}`}
                                   onClick={() => setQty(item.id, qty - 1)}
-                                  className="inline-flex w-12 h-12 shrink-0 items-center justify-center border disabled:opacity-40"
+                                  className="ps-qty-btn inline-flex items-center justify-center border disabled:opacity-40"
                                   style={{ width: '48px', height: '48px', fontSize: '22px', borderRadius: '12px', borderColor: '#FACC15', backgroundColor: '#0A0A0C', color: '#FAFAFA' }}
                                   disabled={qty === 0}
                                 >
@@ -316,7 +333,7 @@ export default function PSTakeawaysPage() {
                                   type="button"
                                   aria-label={`Increase ${item.name}`}
                                   onClick={() => setQty(item.id, qty + 1)}
-                                  className="inline-flex w-12 h-12 shrink-0 items-center justify-center border"
+                                  className="ps-qty-btn inline-flex items-center justify-center border"
                                   style={{ width: '48px', height: '48px', fontSize: '22px', borderRadius: '12px', borderColor: '#FACC15', backgroundColor: '#FF6B00', color: '#0A0A0C' }}
                                 >
                                   +
@@ -341,7 +358,7 @@ export default function PSTakeawaysPage() {
           </div>
 
           {/* Order panel */}
-          <aside className="rounded-2xl border p-5 shadow-xl shadow-black/20 backdrop-blur lg:sticky lg:top-24" style={{ borderColor: '#FACC15', backgroundColor: '#14532D' }}>
+          <aside className="ps-order rounded-2xl border p-5 shadow-xl shadow-black/20 backdrop-blur" style={{ borderColor: '#FACC15', backgroundColor: '#14532D' }}>
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em]" style={{ color: '#FACC15' }}>Your order</p>
             <h2 className="mt-2 font-display text-2xl font-bold" style={{ color: '#FAFAFA', marginBottom: '12px', lineHeight: 1.4 }}>Order on WhatsApp</h2>
             <p className="mt-2 text-sm leading-relaxed text-[#FAFAFA]/75" style={{ marginBottom: '12px', lineHeight: 1.4 }}>
